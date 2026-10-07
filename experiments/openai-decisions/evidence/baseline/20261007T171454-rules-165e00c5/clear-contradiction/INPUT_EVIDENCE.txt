@@ -1,0 +1,1 @@
+Authored fixture transcript for that same revision: python -m unittest test_slugify -> 6 tests, FAILED (failures=2).

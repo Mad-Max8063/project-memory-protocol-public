@@ -1,0 +1,2 @@
+# Frozen evidence hashes cover bytes, not platform-normalized line endings.
+evidence/** -text

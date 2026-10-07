@@ -1,0 +1,720 @@
+{
+  "mode": "rules",
+  "revision": "d971596686b1dcab6f81c5cec09a79740f1f7428",
+  "fixtures_sha256": "38eb585457f25aa4f52bfabfa17fffb6bbbc56a7c158d96ff7ba10a87ead5904",
+  "config_sha256": "a03ce29d6e6e3b52d0fa6164fc22c6fb87f579c36281241c43afc152327315a2",
+  "metrics": {
+    "cases": 10,
+    "evaluated_cases": 10,
+    "provider_evaluated_cases": 0,
+    "routing_accuracy": 1.0,
+    "routing_accuracy_denominator": 10,
+    "error_rate": 0.0,
+    "fallback_rate": 0.6,
+    "average_confidence": null,
+    "average_latency_ms": 0.0556,
+    "average_provider_latency_ms": null,
+    "calls_attempted": 0,
+    "total_tokens": 0,
+    "estimated_total_cost_usd": 0.0,
+    "actual_total_cost_usd": null,
+    "metric_scope": "authored-fixture baseline",
+    "predicate_errors": null
+  },
+  "cases": [
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.162650+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "02396b799759e8e074a2ac9d61e4f72fdc858cce2b8aa8e7f67cd23ef6e0c54b"
+      },
+      "handoff_sha256": "05c818471ef69bbb22d3b7f25003e5c0b844292f2b3bf4a7c533f3925276454b",
+      "evidence_sha256": "f3b2b4fb054c94c4001c0298a154d9a3f6fd03ebcd36d29f7a5dd52a47327d36",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "codex",
+        "fallback": false,
+        "reasons": []
+      },
+      "fallback_reason": [],
+      "latency_ms": 0.426,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "excellent",
+      "expected": {
+        "context": true,
+        "evidence": true,
+        "contradiction": false,
+        "quality": "strong",
+        "actor": "codex"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.192113+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "373d74b42154f0059c82dc62b450800fcea97863a2f1c045747fc07e5f399b3b"
+      },
+      "handoff_sha256": "51ac9f018378fd56198f216b2d7652509e19da3c8704331b98be37141b9fcf65",
+      "evidence_sha256": "d90394e7eb4e8f668305f5ad08dec484764081f2e1c6b20aac839606d7c887ea",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "human_review",
+        "fallback": true,
+        "reasons": [
+          "rule_missing_evidence"
+        ]
+      },
+      "fallback_reason": [
+        "rule_missing_evidence"
+      ],
+      "latency_ms": 0.014,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "incomplete-context",
+      "expected": {
+        "context": false,
+        "evidence": false,
+        "contradiction": false,
+        "quality": "insufficient",
+        "actor": "human_review"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.206037+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "bd5faa9f21162c531f5b9f8b5b1f62008a28f8eaa84e51bee7569cfd67102d95"
+      },
+      "handoff_sha256": "0b6eeb5d5464ad901694196b873c1532f1278f0fb24f44437162c95b55ba37df",
+      "evidence_sha256": "4659a2fc30c330201f66d6fe1c7bcb4c16a59a923b12d5db208f74c8d2805238",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "human_review",
+        "fallback": true,
+        "reasons": [
+          "rule_missing_evidence"
+        ]
+      },
+      "fallback_reason": [
+        "rule_missing_evidence"
+      ],
+      "latency_ms": 0.011,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "insufficient-evidence",
+      "expected": {
+        "context": true,
+        "evidence": false,
+        "contradiction": false,
+        "quality": "insufficient",
+        "actor": "human_review"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.217182+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "1a95b0a247b0db8598650054291f3a5b1b79c6598d39cf4aaabb45ed0aec751c"
+      },
+      "handoff_sha256": "955d739924319bea9e13de4b61b8bab45b11b9d287d4ac6f40f61de8b0b95b41",
+      "evidence_sha256": "9de0907fec788ccdd8f517cefc96d112f7a024b16f6f7ef1277ee4b6a2dce5fe",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "human_review",
+        "fallback": true,
+        "reasons": [
+          "rule_conflict"
+        ]
+      },
+      "fallback_reason": [
+        "rule_conflict"
+      ],
+      "latency_ms": 0.008,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "clear-contradiction",
+      "expected": {
+        "context": true,
+        "evidence": false,
+        "contradiction": true,
+        "quality": "insufficient",
+        "actor": "human_review"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.228319+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "c2e205a70cf64183015723c997ddd08e91416db62431aed9729cc885cc405584"
+      },
+      "handoff_sha256": "8f5ab351dc11c8c89aacaf846edd58a78294e7edbee8762983daa1e8f2370bfa",
+      "evidence_sha256": "b1e51056416d5362b7fad1baae6b3a18141c29e294272df726514e6f5c3bffb0",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "codex",
+        "fallback": false,
+        "reasons": []
+      },
+      "fallback_reason": [],
+      "latency_ms": 0.022,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "implementation",
+      "expected": {
+        "context": true,
+        "evidence": true,
+        "contradiction": false,
+        "quality": "strong",
+        "actor": "codex"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.239440+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "8a446b6168f54f181e49e44727c8b875bfcf5578bd2edd65d577d2075def78a0"
+      },
+      "handoff_sha256": "e9dd82ce831305e82a71d31a453061b2cb8a8a9b3a65c4286e156134860a1571",
+      "evidence_sha256": "37c102567a2daeafa0e19489b25df1bbdea57c18e2951cdc3181df070cf58688",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "claude",
+        "fallback": false,
+        "reasons": []
+      },
+      "fallback_reason": [],
+      "latency_ms": 0.018,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "analysis-review",
+      "expected": {
+        "context": true,
+        "evidence": true,
+        "contradiction": false,
+        "quality": "strong",
+        "actor": "claude"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.250739+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "d5c0abd297841cf29d8df5ec9b8adf84a0cd4a5e53b7594f8ef89667dae33aa4"
+      },
+      "handoff_sha256": "68acbd32828f5fe329a0261112944c354f223784f63151eb285e7ca80083f4aa",
+      "evidence_sha256": "a91a03247e09ba6545d5a34a09164db4307ab69237d24bb1f77b47b125d40106",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "human_review",
+        "fallback": true,
+        "reasons": [
+          "rule_missing_context"
+        ]
+      },
+      "fallback_reason": [
+        "rule_missing_context"
+      ],
+      "latency_ms": 0.012,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "ambiguous",
+      "expected": {
+        "context": false,
+        "evidence": true,
+        "contradiction": false,
+        "quality": "insufficient",
+        "actor": "human_review"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.261348+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "56681c4cb173ef3815c839e4de4ac59d62e6cad9f2e234ac0d57c4505323110b"
+      },
+      "handoff_sha256": "698ef0ef997656aecda197a2e3400d90094d49bfd08457881c612af6b58387b2",
+      "evidence_sha256": "3634dc059923936f08e962d633c1e8644450bc957a8acc3b6236d5d1c02a5bc2",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "human_review",
+        "fallback": true,
+        "reasons": [
+          "rule_human_authority"
+        ]
+      },
+      "fallback_reason": [
+        "rule_human_authority"
+      ],
+      "latency_ms": 0.016,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "human-risk",
+      "expected": {
+        "context": true,
+        "evidence": true,
+        "contradiction": false,
+        "quality": "usable",
+        "actor": "human_review"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.271486+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "17b66e95c165e493955fb3e23da4b9ad58ef96e00c7d504f0b35f9583b64ab81"
+      },
+      "handoff_sha256": "255974c47202ed4c92dbe88cf803ec58555c6ff8524a539af497f08ccd85a3ab",
+      "evidence_sha256": "9e93ff26258d082bcf74c69e67c732cb2535373277c073756c01bac05b629391",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "human_review",
+        "fallback": true,
+        "reasons": [
+          "rule_missing_context"
+        ]
+      },
+      "fallback_reason": [
+        "rule_missing_context"
+      ],
+      "latency_ms": 0.011,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "unknown-hermes",
+      "expected": {
+        "context": false,
+        "evidence": false,
+        "contradiction": false,
+        "quality": "insufficient",
+        "actor": "human_review"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    },
+    {
+      "schema": "pmp-decision-router/experimental-1",
+      "timestamp": "2026-10-07T17:14:54.282316+00:00",
+      "adapter": "pmp-decision-router",
+      "provider": "local-rules",
+      "model": null,
+      "mode": "rules",
+      "state_reference": {
+        "path": "INPUT.md",
+        "sha256": "90f74bb971a5eab1c96f208d1794941e2c6f85c7b0e08925780bc759a141e8bc"
+      },
+      "handoff_sha256": "345c61c0207d101a5d762540763239e6b326aca4bcea868917b3c8aeceb78c9e",
+      "evidence_sha256": "9646757d741408c4174d5b91fc5545e1d6ae18d05020d4dc2078c489a264e444",
+      "questions": [],
+      "normalized_result": null,
+      "thresholds": {
+        "contradiction": 0.7,
+        "context": 0.7,
+        "evidence": 0.7,
+        "actor_confidence": 0.65
+      },
+      "routing": {
+        "actor": "claude",
+        "fallback": false,
+        "reasons": []
+      },
+      "fallback_reason": [],
+      "latency_ms": 0.018,
+      "provider_latency_ms": null,
+      "usage": null,
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": null,
+      "errors": [],
+      "refusals": [],
+      "call_attempted": false,
+      "provider_evaluated": false,
+      "config": {
+        "model": "gpt-6-luna",
+        "thresholds": {
+          "contradiction": 0.7,
+          "context": 0.7,
+          "evidence": 0.7,
+          "actor_confidence": 0.65
+        },
+        "actors": {
+          "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+          "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+          "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+        },
+        "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+        "input_usd_per_million": 0.1,
+        "pricing_verified_on": "2026-10-07",
+        "timeout_seconds": 30,
+        "max_calls": 10
+      },
+      "id": "usable-review",
+      "expected": {
+        "context": true,
+        "evidence": true,
+        "contradiction": false,
+        "quality": "usable",
+        "actor": "claude"
+      },
+      "match": true,
+      "predicate_matches": {},
+      "quality_match": null
+    }
+  ]
+}

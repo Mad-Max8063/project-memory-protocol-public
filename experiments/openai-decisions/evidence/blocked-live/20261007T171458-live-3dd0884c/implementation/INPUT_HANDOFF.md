@@ -1,0 +1,1 @@
+The scope is one function. Keep lowercase ASCII behavior and add a regression test.

@@ -1,0 +1,1 @@
+Actor A inspected slugify.py and test_slugify.py. Add one regression test for repeated separators; run python -m unittest test_slugify. Files and authorized scope are explicit.

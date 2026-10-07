@@ -1,0 +1,65 @@
+{
+  "schema": "pmp-decision-router/experimental-1",
+  "timestamp": "2026-10-07T17:15:03.598236+00:00",
+  "adapter": "pmp-decision-router",
+  "provider": "local-rules",
+  "model": null,
+  "mode": "rules",
+  "state_reference": {
+    "path": "INPUT.md",
+    "sha256": "75ae0d010e782a8d8e7faaaa258767a7cf9f8820aaf4262e5fafb78153c5b883"
+  },
+  "handoff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "questions": [],
+  "normalized_result": null,
+  "thresholds": {
+    "contradiction": 0.7,
+    "context": 0.7,
+    "evidence": 0.7,
+    "actor_confidence": 0.65
+  },
+  "routing": {
+    "actor": "human_review",
+    "fallback": true,
+    "reasons": [
+      "rule_human_authority"
+    ]
+  },
+  "fallback_reason": [
+    "rule_human_authority"
+  ],
+  "latency_ms": 0.598,
+  "provider_latency_ms": null,
+  "usage": null,
+  "estimated_cost_usd": 0.0,
+  "actual_cost_usd": null,
+  "errors": [],
+  "refusals": [],
+  "call_attempted": false,
+  "provider_evaluated": false,
+  "config": {
+    "model": "gpt-6-luna",
+    "thresholds": {
+      "contradiction": 0.7,
+      "context": 0.7,
+      "evidence": 0.7,
+      "actor_confidence": 0.65
+    },
+    "actors": {
+      "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+      "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+      "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+    },
+    "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+    "input_usd_per_million": 0.1,
+    "pricing_verified_on": "2026-10-07",
+    "timeout_seconds": 30,
+    "max_calls": 10
+  },
+  "id": "repository-replay",
+  "expected": null,
+  "match": null,
+  "predicate_matches": {},
+  "quality_match": null
+}

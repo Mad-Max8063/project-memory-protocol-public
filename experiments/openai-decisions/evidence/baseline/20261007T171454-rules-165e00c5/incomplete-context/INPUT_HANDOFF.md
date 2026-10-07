@@ -1,0 +1,1 @@
+Continue the previous conversation; the details were not saved.

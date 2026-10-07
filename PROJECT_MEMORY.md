@@ -10,10 +10,27 @@
 - Repository: `https://github.com/Mad-Max8063/project-memory-protocol-public` (`PUBLIC`)
 - Human authority: `Matías Maximiliano Bernal / Max Devs Solutions`
 - Default branch: `main`
-- Last updated: `2026-09-12`
+- Working branch: `experiment/openai-decisions` (local, experimental)
+- Last updated: `2026-10-07`
 - Last actor: `Codex`
 
 ## Current state
+
+- [VERIFIED] Independent PMP Decision Router implemented under
+  `experiments/openai-decisions/` from local stable baseline
+  `2d9da5549d802c27b7a47293384d3f0d59b0ff13`. Core remains `0.2.2`;
+  normative files and existing experiments were not modified.
+- [VERIFIED] Local suite passes 75 tests (57 existing, 18 experiment tests).
+  Ten frozen authored fixtures yield 10/10 routes with simple rules and
+  60% fallback. This is not evidence of provider quality or generalization.
+- [VERIFIED] Real repository memory was consumed and its derived PMP
+  handoff recovered by a separate process from stored files and hashes.
+  No fresh model session or downstream actor execution was demonstrated.
+- [VERIFIED] Live evaluation is blocked: OPENAI_API_KEY is absent. The
+  recorded failure benchmark made zero calls; provider accuracy/confidence
+  and latency are unavailable. No paid service or external publication occurred.
+- [DOCUMENTED] Earlier release/replay observations below are retained as
+  historical records; their remote/CI state was not reverified in this session.
 
 - [VERIFIED] This public distribution contains only allowlisted protocol,
   validation, documentation, profile-template, and packaged-demo artifacts.
@@ -177,6 +194,11 @@
 
 ## Active decisions
 
+0. [DOCUMENTED] Keep probabilistic evaluation in an optional adapter,
+   normalize results, and route deterministically outside the provider.
+   Thresholds are uncalibrated. Exclude Hermes pending independent capability
+   evidence. Do not incorporate Jev, Gateway, or automatic actor execution.
+
 1. Keep the private evidence archive separate and unpublished.
 2. Keep the public distribution clean-history, self-contained, and separate
    from the private evidence archive.
@@ -197,6 +219,12 @@
 
 ## Constraints
 
+- This experiment authorizes local implementation/tests/commits only; no push,
+  PR, merge, release, deployment, main modification, or secret in Git.
+- Do not alter or depend on any previous experimental branch. Retain the
+  original dirty checkout and user changes. Never confuse mocked API tests
+  with a live Decisions evaluation.
+
 - Do not copy private archive repository names, branches, commits, URLs,
   operational sessions, credentials, local paths, or product-specific details
   here.
@@ -214,6 +242,9 @@
 
 ## Priorities
 
+0. Resolve only the missing live credential, run the frozen Decisions
+   benchmark once, and review its honest results before any next phase.
+
 1. Keep the public README, canonical memory, replay evidence, and actual
    external state aligned.
 2. Require exact-SHA local gates, CI, and read-only audit evidence for each
@@ -226,9 +257,19 @@
 
 ## Next action
 
-`Human authority: review the non-normative Capability-Aware Handoff proposal and decide whether to authorize an isolated, disposable cross-environment prototype and adversarial test matrix. No Core or stable-profile change, commit, push, pull request, tag or GitHub Release modification, deployment, branch deletion, visibility or protection change, replay change, artifact transfer, credential access, or promotional publication is implied by this proposal.`
+Human authority: securely configure OPENAI_API_KEY in the invoking process
+with Decisions API access. Then run
+`python experiments/openai-decisions/run.py --mode live`, preserve the report,
+and compare against unchanged fixtures and the recorded rules baseline.
+Do not start another phase or publish. The former capability-profile proposal
+is not the next action of this independent experiment.
 
 ## Evidence
+
+- [Experiment guide](experiments/openai-decisions/README.md)
+- [Observed results](experiments/openai-decisions/RESULTS.md)
+- [Technical verification](experiments/openai-decisions/evidence/verification.md)
+- [Session record](.project-memory/sessions/2026-10-07-openai-decisions.md)
 
 - `SPEC.md`
 - `README.md`

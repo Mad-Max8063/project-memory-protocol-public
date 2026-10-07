@@ -1,0 +1,1 @@
+Authored fixture transcript: python -m unittest test_slugify -> 6 tests, OK. Fixture code contract: repeated separators collapse into one hyphen.

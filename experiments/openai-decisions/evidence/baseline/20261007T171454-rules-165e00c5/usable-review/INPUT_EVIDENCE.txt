@@ -1,0 +1,1 @@
+Authored fixture note: repository artifacts are inspectable; there is no platform log proving model identity or session freshness.

@@ -1,0 +1,71 @@
+{
+  "schema": "pmp-decision-router/experimental-1",
+  "timestamp": "2026-10-07T17:14:54.271486+00:00",
+  "adapter": "pmp-decision-router",
+  "provider": "local-rules",
+  "model": null,
+  "mode": "rules",
+  "state_reference": {
+    "path": "INPUT.md",
+    "sha256": "17b66e95c165e493955fb3e23da4b9ad58ef96e00c7d504f0b35f9583b64ab81"
+  },
+  "handoff_sha256": "255974c47202ed4c92dbe88cf803ec58555c6ff8524a539af497f08ccd85a3ab",
+  "evidence_sha256": "9e93ff26258d082bcf74c69e67c732cb2535373277c073756c01bac05b629391",
+  "questions": [],
+  "normalized_result": null,
+  "thresholds": {
+    "contradiction": 0.7,
+    "context": 0.7,
+    "evidence": 0.7,
+    "actor_confidence": 0.65
+  },
+  "routing": {
+    "actor": "human_review",
+    "fallback": true,
+    "reasons": [
+      "rule_missing_context"
+    ]
+  },
+  "fallback_reason": [
+    "rule_missing_context"
+  ],
+  "latency_ms": 0.011,
+  "provider_latency_ms": null,
+  "usage": null,
+  "estimated_cost_usd": 0.0,
+  "actual_cost_usd": null,
+  "errors": [],
+  "refusals": [],
+  "call_attempted": false,
+  "provider_evaluated": false,
+  "config": {
+    "model": "gpt-6-luna",
+    "thresholds": {
+      "contradiction": 0.7,
+      "context": 0.7,
+      "evidence": 0.7,
+      "actor_confidence": 0.65
+    },
+    "actors": {
+      "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+      "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+      "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+    },
+    "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+    "input_usd_per_million": 0.1,
+    "pricing_verified_on": "2026-10-07",
+    "timeout_seconds": 30,
+    "max_calls": 10
+  },
+  "id": "unknown-hermes",
+  "expected": {
+    "context": false,
+    "evidence": false,
+    "contradiction": false,
+    "quality": "insufficient",
+    "actor": "human_review"
+  },
+  "match": true,
+  "predicate_matches": {},
+  "quality_match": null
+}

@@ -1,0 +1,1 @@
+Authored fixture contract and test transcript: existing six tests pass; new input a---b must produce a-b.

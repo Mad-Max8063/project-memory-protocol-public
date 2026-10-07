@@ -1,0 +1,1 @@
+Authored fixture design note: ASCII keeps current clients compatible; Unicode preserves native-language names. Existing contract explicitly selects ASCII; no measured demand for Unicode is supplied.
