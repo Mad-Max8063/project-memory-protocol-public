@@ -1,2 +1,4 @@
 # Frozen evidence hashes cover bytes, not platform-normalized line endings.
-evidence/** -text
+evidence/** -text whitespace=cr-at-eol,-blank-at-eof
+# Preserve captured empty Errors lines rather than rewriting old transcripts.
+evidence/**/HANDOFF.md whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
