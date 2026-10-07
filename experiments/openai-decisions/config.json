@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-luna",
+  "thresholds": {"contradiction": 0.70, "context": 0.70, "evidence": 0.70, "actor_confidence": 0.65},
+  "actors": {
+    "codex": "Bounded implementation, modification, debugging, code inspection, or executable tests.",
+    "claude": "Broad analysis, critical review, synthesis, or evaluation of existing project state.",
+    "human_review": "Missing critical context, material contradictions, uncertain actor capabilities, consequential risk, or tasks outside the bounded categories."
+  },
+  "hermes_exclusion": "No capability evidence is included in this independent stable baseline. Do not infer abilities from another experimental branch.",
+  "input_usd_per_million": 0.10,
+  "pricing_verified_on": "2026-10-07",
+  "timeout_seconds": 30,
+  "max_calls": 10
+}
