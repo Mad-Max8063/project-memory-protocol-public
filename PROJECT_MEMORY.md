@@ -26,9 +26,13 @@
 - [VERIFIED] Real repository memory was consumed and its derived PMP
   handoff recovered by a separate process from stored files and hashes.
   No fresh model session or downstream actor execution was demonstrated.
-- [VERIFIED] Live evaluation is blocked: OPENAI_API_KEY is absent. The
-  recorded failure benchmark made zero calls; provider accuracy/confidence
-  and latency are unavailable. No paid service or external publication occurred.
+- [VERIFIED] Latest stored live benchmark attempted ten calls and recorded
+  ten HTTP 429 failures, with zero valid provider evaluations. Provider
+  accuracy, confidence, token usage and cost remain unavailable. The error
+  body was not retained; the precise quota/rate-limit cause is unverified.
+- [DOCUMENTED] Human authority submitted an API-credit application and
+  received an acknowledgement, not an approval. No further live calls or
+  purchases are authorized by the current local-verification continuation.
 - [DOCUMENTED] Earlier release/replay observations below are retained as
   historical records; their remote/CI state was not reverified in this session.
 
@@ -242,8 +246,8 @@
 
 ## Priorities
 
-0. Resolve only the missing live credential, run the frozen Decisions
-   benchmark once, and review its honest results before any next phase.
+0. Preserve the HTTP 429 evidence and verified local replay while waiting
+   for available API quota and a human decision on another bounded live run.
 
 1. Keep the public README, canonical memory, replay evidence, and actual
    external state aligned.
@@ -257,18 +261,19 @@
 
 ## Next action
 
-Human authority: securely configure OPENAI_API_KEY in the invoking process
-with Decisions API access. Then run
-`python experiments/openai-decisions/run.py --mode live`, preserve the report,
-and compare against unchanged fixtures and the recorded rules baseline.
-Do not start another phase or publish. The former capability-profile proposal
-is not the next action of this independent experiment.
+Human authority: confirm available API quota and authorize a bounded live
+retry before invoking `python experiments/openai-decisions/run.py --mode live`
+with a securely configured process credential. Preserve the report and compare
+unchanged fixtures against the rules baseline. Until then, use only local
+rules/tests/recovery. A funding acknowledgement is not quota or approval.
+Do not start another phase or publish.
 
 ## Evidence
 
 - [Experiment guide](experiments/openai-decisions/README.md)
 - [Observed results](experiments/openai-decisions/RESULTS.md)
 - [Technical verification](experiments/openai-decisions/evidence/verification.md)
+- [Continuation verification](experiments/openai-decisions/evidence/continuation-verification.md)
 - [Session record](.project-memory/sessions/2026-10-07-openai-decisions.md)
 
 - `SPEC.md`

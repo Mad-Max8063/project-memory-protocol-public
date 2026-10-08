@@ -1,5 +1,13 @@
 # Observed results — 2026-10-07
 
+## Latest continuation
+
+The later stored live run attempted ten requests and returned ten HTTP 429
+errors: no valid Decisions evaluation, no measured provider accuracy or
+confidence, and unknown tokens/cost. The missing-key baseline below is
+historical, not the current blocker. Current local checks still pass.
+See [continuation verification](evidence/continuation-verification.md).
+
 ## Scope
 
 Local baseline source: `main` at
@@ -75,11 +83,13 @@ including 18 new experiment tests and mocked API contract/failure paths.
 The packaged handoff demo and Core/release gates are separately checked in
 [verification evidence](evidence/verification.md).
 
-BLOCKER: no OPENAI_API_KEY in the invoking environment.
-WHY: no authenticated Decisions request can be made.
+HISTORICAL BLOCKER: no OPENAI_API_KEY in the original invoking environment.
+CURRENT BLOCKER: ten attempted requests returned HTTP 429; available API
+quota/access must be confirmed before an authorized bounded retry.
 ALREADY DONE: adapter, normalization, routing, immutable expected labels,
 local benchmark, failure benchmark, PMP recording/recovery, tests and docs.
-ONE HUMAN ACTION: securely configure an API key with Decisions access.
+ONE HUMAN ACTION: confirm available quota and authorize a bounded retry,
+using a securely configured process credential.
 EXACT NEXT COMMAND:
 
 ```powershell

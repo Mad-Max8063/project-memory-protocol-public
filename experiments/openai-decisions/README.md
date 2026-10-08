@@ -3,7 +3,9 @@
 Experimental, non-normative adapter. PMP Core remains **0.2.2**. No agent
 execution, provider SDK, service, deployment, or integration with another
 experiment is required. Current result: **local mechanics verified; live
-Decisions evaluation blocked by missing OPENAI_API_KEY**.
+Decisions evaluation blocked after ten HTTP 429 responses**. See the latest
+[continuation verification](evidence/continuation-verification.md); older
+missing-key records below remain historical evidence.
 
 ## Hypothesis and integration
 
@@ -190,8 +192,8 @@ No cloud resources are created. To clean a run, remove only its printed
 directory after retaining needed evidence. Do not delete the repository or
 the committed `evidence/` snapshot. No cleanup is performed automatically.
 
-One human action remains: securely supply an API key in the process
-environment with Decisions access and available API quota. Then run the
+One human action remains: confirm available API quota and authorize a bounded
+live retry. Securely supply an API key in the invoking process, then run the
 live command above, retain its output, and compare unchanged fixtures against
 the frozen rules baseline. Do not calibrate thresholds on these same cases
 or start a multi-agent/Jev/Gateway phase before reviewing the results.
