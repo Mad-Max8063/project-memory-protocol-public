@@ -10,19 +10,20 @@
 - Repository: `https://github.com/Mad-Max8063/project-memory-protocol-public` (`PUBLIC`)
 - Human authority: `Matías Maximiliano Bernal / Max Devs Solutions`
 - Default branch: `main`
-- Working branch: `experiment/openai-decisions` (local, experimental)
+- Working branch: `experiment/openai-decisions` (experimental)
 - Last updated: `2026-10-20`
 - Last actor: `Codex`
 
 ## Current state
 
-- [DOCUMENTED] The authorized 2026-10-20 closeout is local/offline only. Its
+- [DOCUMENTED] The authorized 2026-10-20 technical verification is offline only. Its
   acceptance gates, observed results, limitations and A-G handoff are in
   `experiments/openai-decisions/evidence/closeout-20261020/README.md`.
   Verification source pin: 784e259a9d5f1c26b24cb0f29bff6c978171d334.
   Max reviewed the 19-file scope and explicitly authorized its local commit.
   The closeout consolidates documentation/evidence only; obtain its resulting
-  commit SHA and working-tree status from Git. Publication is not authorized.
+  commit SHA and working-tree status from Git. The later branch publication
+  described below has separate explicit human authorization.
 - [VERIFIED] The ten unchanged authored fixtures reproduce the frozen routes
   and input/configuration hashes: 10/10 matches, 60% human fallback, zero
   provider calls. Separate Python processes recover each case and repository
@@ -39,7 +40,8 @@
   unknown. The older missing-key report is a different, zero-call checkpoint.
 - [DOCUMENTED] Close the reproducible local mechanics; the provider-quality
   hypothesis remains inconclusive. No further API call, funding assumption,
-  new integration, downstream actor execution or publication is authorized.
+  new integration or downstream actor execution is authorized. Only the
+  specifically approved branch push below is authorized for publication.
 - [DOCUMENTED] Hermes is a separate track and was not modified. Its local
   checkout is clean, but its observed remote ref differs from local HEAD;
   the old synchronization note is not treated as current. Existing social
@@ -51,6 +53,24 @@
   review without provider evaluation. The local closeout is READY for review;
   provider quality remains INCONCLUSIVE. The gate receipts describe the
   preparation checkpoint before the explicitly authorized local commit.
+- [VERIFIED] Max explicitly authorized publishing only
+  `experiment/openai-decisions` at
+  `59c5ff62f37150ca3b4aa002b37a73669c5d1778`. One non-force push created
+  that remote branch, and a fresh ls-remote confirmed the exact SHA. Remote
+  main remains `2d9da5549d802c27b7a47293384d3f0d59b0ff13`. Core, Hermes
+  and Cloudflare checkouts are unchanged. No PR, merge, release, new provider
+  call or manual CI dispatch was performed. The workflow triggers push only
+  on main, so this publication does not itself trigger Verify PMP.
+- [DOCUMENTED] Max subsequently approved one separate local documentation
+  commit to retain this publication-state note. Obtain that follow-up's SHA
+  and current working-tree status from Git. The previously published snapshot
+  remains `59c5ff62f37150ca3b4aa002b37a73669c5d1778`; its pre-commit receipts
+  and sealed manifest describe that exact snapshot. Verify those hashes with
+  `git cat-file blob 59c5ff62f37150ca3b4aa002b37a73669c5d1778:<path>`, not
+  a later HEAD or this updated canonical memory. Historical evidence remains
+  frozen. The local laboratory retains the publication and follow-up
+  verification receipts. This authorization covers one local commit; further
+  publication requires a separate human decision.
 - [DOCUMENTED] Earlier release/replay observations below are historical;
   their CI/publication claims were not reverified during this closeout.
 
@@ -241,8 +261,11 @@
 
 ## Constraints
 
-- This experiment authorizes local implementation/tests/commits only; no push,
-  PR, merge, release, deployment, main modification, or secret in Git.
+- The original local-only boundary had one explicitly authorized exception:
+  the completed branch push at the exact SHA recorded above. The separately
+  approved publication-state follow-up is a local documentation commit only.
+  PR, merge, release, deployment, main modification and secrets in Git remain
+  outside the authorized scope.
 - Do not alter or depend on any previous experimental branch. Retain the
   original dirty checkout and user changes. Never confuse mocked API tests
   with a live Decisions evaluation.
@@ -279,9 +302,9 @@
 
 ## Next action
 
-Human reviewer: inspect the resulting local Decisions closeout commit and
-decide whether to grant approval for a separate external synchronization or
-publication step. No remote action is authorized by this next action.
+Max: review the local publication-state follow-up commit against the
+published snapshot, then decide whether to authorize synchronizing that exact
+commit to the same experimental branch. This is a review/approval action only.
 
 ## Evidence
 
