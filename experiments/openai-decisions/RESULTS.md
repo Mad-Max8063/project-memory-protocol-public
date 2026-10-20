@@ -5,10 +5,11 @@
 **Offline mechanics reproduced; provider quality inconclusive.** The final
 working-tree gates and readiness decision are in the
 [closeout handoff](evidence/closeout-20261020/README.md).
-Branch: `experiment/openai-decisions`. Verification source pin:
-`784e259a9d5f1c26b24cb0f29bff6c978171d334`. The reviewed closeout has explicit
-authority for one local documentation/evidence commit; read Git for its SHA.
-No push or new CI run. Earlier pre-commit state fields are historical checkpoints.
+Verification source pin: `784e259a9d5f1c26b24cb0f29bff6c978171d334`.
+The sealed receipts describe the verification checkpoint before its commit
+and subsequent publication. For current branch/publication state, authority
+and next action, read [canonical memory](../../PROJECT_MEMORY.md) and verify
+Git refs. Historical pre-commit fields do not describe later lifecycle state.
 
 Actual flow: PMP files -> local lexical rules (or optional Decisions adapter)
 -> deterministic advisory policy -> derived PMP/decision/handoff artifacts.
@@ -55,8 +56,16 @@ This does not prove fresh-model recovery, multi-agent task completion, hidden
 identity, semantic truth, native-memory superiority, savings or calibrated
 confidence. Copied relative links still require the original dependency layout.
 
-## Exact next action
+Recovery checks selected input hashes, the route and derived canonical
+memory; it does not check generated `HANDOFF.md` or authenticate the full
+decision record's provenance/billing metadata. Tampering with only that
+handoff or unchecked metadata can still return `input_integrity: verified`.
+Rules retain/hash the previous handoff without using its contents to route.
+See the [precise recovery contract](README.md#recovery-contract-and-excluded-artifacts).
+These are documented implementation limits, not repaired code or newly
+claimed integrity guarantees.
 
-Human reviewer: inspect the resulting local Decisions closeout commit and
-decide whether to grant approval for a separate external synchronization or
-publication step. No remote action is authorized by this next action.
+## Current state and next action
+
+Use [canonical memory](../../PROJECT_MEMORY.md). This result document
+records experimental observations, not a pending publication instruction.

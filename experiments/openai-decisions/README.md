@@ -3,8 +3,10 @@
 Experimental, non-normative adapter. PMP Core remains **0.2.2**. No agent
 execution, provider SDK, service, deployment, or integration with another
 experiment is required. Current result: **offline mechanics reproducible; provider quality inconclusive**.
-The 2026-10-20 [closeout](evidence/closeout-20261020/README.md) records the final
-checks and the exact review action. Ten historical HTTP 429 responses yielded
+The 2026-10-20 [sealed closeout](evidence/closeout-20261020/README.md) records
+the historical verification checkpoint. The recovery contract below clarifies
+its scope; current operational state and authority live in
+[canonical memory](../../PROJECT_MEMORY.md). Ten historical HTTP 429 responses yielded
 no valid provider evaluation. The [earlier continuation](evidence/continuation-verification.md)
 is historical; its live-retry next action is superseded by this offline closeout.
 
@@ -72,12 +74,43 @@ python experiments/openai-decisions/run.py --mode rules --memory PROJECT_MEMORY.
 python experiments/openai-decisions/run.py --recover PATH_TO_RUN_CASE_DIRECTORY
 ```
 
-Recovery checks Core validity, exact input/handoff/evidence hashes, recomputes
-the route, and compares the generated memory. A separate Python process
-can recover the actor and next action without conversation history. That
-proves artifact recovery, not a fresh model session or successful actor task.
-Hashes detect accidental changes; they are not signatures against a party
-able to rewrite both inputs and records.
+### Recovery contract and excluded artifacts
+
+`--recover` validates `PROJECT_MEMORY.md`, checks the recorded hashes of
+`INPUT.md`, `INPUT_HANDOFF.md` and `INPUT_EVIDENCE.txt`, validates the stored
+configuration, recomputes the advisory route and byte-compares the derived
+`PROJECT_MEMORY.md`. Its actor/next_action come from that checked route and
+memory. This proves bounded artifact recovery in a Python process.
+
+**Generated `HANDOFF.md` is not read, hashed or compared by recovery.** It
+is a convenience output, not a verified continuation instruction. On an
+external copy of a case, replacing only `HANDOFF.md` and running
+`--recover` again still returns exit 0 and `input_integrity: verified`.
+Compare it with the checked memory/input constraints before using it.
+The sealed closeout diagram lists generated artifacts; it does not make
+all of them part of this verification contract.
+
+Recovery also does not validate the complete `decision.json` schema or
+authenticate all its metadata. Examples outside the recomputation checks
+include `provider`, `model`, `usage`, `estimated_cost_usd`, `call_attempted`
+and expected fixture labels. A successful recovery does not verify those
+provenance/billing claims or the integrity of the entire output directory.
+The `input_integrity` label refers to the selected inputs checked above.
+
+In rules mode, `INPUT_HANDOFF.md` is retained and hash-checked but its
+contents do not influence the lexical route. Rules inspect the canonical
+memory, its Next action and the attached evidence. Input retention is
+separate from interpreting a handoff's instructions.
+
+No fresh model session or downstream task is established. Hashes are not
+signatures against a party able to rewrite both inputs and records.
+
+The frozen manifest belongs to commit
+`59c5ff62f37150ca3b4aa002b37a73669c5d1778`. Its `source_commit` identifies
+the earlier code/input baseline, not the tree containing the final docs.
+Verify frozen entries against that pinned commit using the manifest's
+line-ending policy; later documentation can legitimately differ.
+Historical manifests, fixtures and reports remain unchanged.
 
 ## Decisions access and secrets
 
@@ -202,11 +235,11 @@ No cloud resources are created. To clean a run, remove only its printed
 directory after retaining needed evidence. Do not delete the repository or
 the committed `evidence/` snapshot. No cleanup is performed automatically.
 
-One next action: human review of the resulting local closeout commit before
-deciding whether to authorize a separate synchronization/publication step.
-The reviewed documentation/evidence scope has explicit local commit authority.
-Provider evaluation remains inconclusive; no live retry, purchase, new
-integration or publication is authorized by this closeout.
+Use [canonical memory](../../PROJECT_MEMORY.md) for current state, authority
+and next action. The sealed receipts retain their historical checkpoints;
+they do not authorize repeating completed publication steps. Provider
+quality remains inconclusive. Any new live evaluation or integration
+requires a separate human decision.
 
 The [final handoff](evidence/closeout-20261020/README.md) includes reproducible
 commands, evidence links, eight documented limitations and publication readiness.

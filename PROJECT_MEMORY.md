@@ -40,8 +40,8 @@
   unknown. The older missing-key report is a different, zero-call checkpoint.
 - [DOCUMENTED] Close the reproducible local mechanics; the provider-quality
   hypothesis remains inconclusive. No further API call, funding assumption,
-  new integration or downstream actor execution is authorized. Only the
-  specifically approved branch push below is authorized for publication.
+  new integration or downstream actor execution is authorized. The two
+  specifically approved branch pushes below are complete.
 - [DOCUMENTED] Hermes is a separate track and was not modified. Its local
   checkout is clean, but its observed remote ref differs from local HEAD;
   the old synchronization note is not treated as current. Existing social
@@ -71,6 +71,36 @@
   frozen. The local laboratory retains the publication and follow-up
   verification receipts. This authorization covers one local commit; further
   publication requires a separate human decision.
+- [VERIFIED] After separate explicit authorization, the documentation follow-up
+  `0ce5332e9604a10595e2dc4725cf2be58542f839` was pushed without force to
+  `origin/experiment/openai-decisions` on 2026-10-20. Fresh remote-ref
+  verification confirms that exact SHA; main and all other branch refs
+  match their pre-push observations. Public read-back of this commit
+  returned HTTP 200 and exactly matched its canonical-memory bytes.
+  Core, Hermes and Cloudflare remain unchanged. No PR, merge, release,
+  manual CI dispatch or provider call was made.
+- [DOCUMENTED] Publication SHAs above are dated observations of completed
+  actions. Before any further synchronization, verify current Git refs
+  and human authority; a historical next_action is not a new pending task.
+  The local laboratory retains publication-followup-push-receipt.json.
+  The sealed manifest still belongs to the pinned closeout snapshot.
+- [DOCUMENTED] Max supplied a separate AI review of the published snapshot.
+  Its claimed fresh-clone reproduction is reviewer-reported, not proof
+  of reviewer identity or private-session isolation. The review identified
+  unverified generated handoff output and stale publication instructions.
+- [VERIFIED] Local external-copy probes confirm recovery succeeds after
+  replacing generated HANDOFF.md, or changing unchecked decision metadata.
+  Thus input_integrity does not attest the whole output package. Rules
+  retain/hash the previous handoff but do not use its contents to route.
+  The current experiment guide/results now state that exact boundary.
+- [DOCUMENTED] This review response clarifies documentation only. Runner,
+  policy, tests, fixtures, Core and sealed evidence remain unchanged.
+  The 10/10 replay is still an in-sample actor comparison; full handoff
+  verification and semantic routing remain outside the closed mechanics.
+- [DOCUMENTED] Max approved one local documentation commit containing
+  this memory and the experiment guide/results as the response to the AI
+  review. Obtain its resulting SHA from Git. This authority covers only
+  those three Markdown files; publication requires a separate decision.
 - [DOCUMENTED] Earlier release/replay observations below are historical;
   their CI/publication claims were not reverified during this closeout.
 
@@ -261,9 +291,9 @@
 
 ## Constraints
 
-- The original local-only boundary had one explicitly authorized exception:
-  the completed branch push at the exact SHA recorded above. The separately
-  approved publication-state follow-up is a local documentation commit only.
+- The original local-only boundary had two explicitly authorized branch
+  pushes, at the exact SHAs recorded above. Both are complete. Further
+  commits or remote actions require new explicit human authorization.
   PR, merge, release, deployment, main modification and secrets in Git remain
   outside the authorized scope.
 - Do not alter or depend on any previous experimental branch. Retain the
@@ -302,9 +332,10 @@
 
 ## Next action
 
-Max: review the local publication-state follow-up commit against the
-published snapshot, then decide whether to authorize synchronizing that exact
-commit to the same experimental branch. This is a review/approval action only.
+Max: decide whether to synchronize the documentation clarification commit.
+Check its exact SHA and current remote refs; skip synchronization if those
+refs already match. Further code changes or live calls need explicit scope.
+Retain the inconclusive provider result and the frozen offline evidence.
 
 ## Evidence
 
