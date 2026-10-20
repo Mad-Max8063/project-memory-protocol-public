@@ -1,0 +1,35 @@
+{
+  "input_sha256": "58a99edba4aeb13de5ead16350d209126b29eb1be7ac2c7cc0a9228cf675d621",
+  "recorded_original_next_action": "Human reviewer: inspect the resulting local Decisions closeout commit and\ndecide whether to grant approval for a separate external synchronization or\npublication step. No remote action is authorized by this next action.",
+  "routing": {
+    "actor": "human_review",
+    "fallback": true,
+    "reasons": [
+      "rule_human_authority"
+    ]
+  },
+  "recovered_derived_state": {
+    "actor": "human_review",
+    "next_action": "Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.",
+    "evidence": "decision.json",
+    "input_integrity": "verified",
+    "provider_evaluated": false
+  },
+  "input_command": {
+    "name": "final-memory-run",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --mode rules --memory <repo>\\PROJECT_MEMORY.md --out <external-output>\\final-recovery",
+    "exit_code": 0,
+    "elapsed_seconds": 0.424,
+    "stdout": "{\n  \"output\": \"<external-output>\\\\final-recovery\\\\20261020T121913-rules-d93a24ed\",\n  \"metrics\": null,\n  \"routing\": {\n    \"actor\": \"human_review\",\n    \"fallback\": true,\n    \"reasons\": [\n      \"rule_human_authority\"\n    ]\n  }\n}\n",
+    "stderr": ""
+  },
+  "recovery_command": {
+    "name": "final-memory-recovery",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\final-recovery\\20261020T121913-rules-d93a24ed\\repository-replay",
+    "exit_code": 0,
+    "elapsed_seconds": 0.269,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  "limitation": "Human fallback returns a generic review wrapper; the exact original task is retained in INPUT.md, not semantically judged by recovery"
+}

@@ -2,10 +2,11 @@
 
 Experimental, non-normative adapter. PMP Core remains **0.2.2**. No agent
 execution, provider SDK, service, deployment, or integration with another
-experiment is required. Current result: **local mechanics verified; live
-Decisions evaluation blocked after ten HTTP 429 responses**. See the latest
-[continuation verification](evidence/continuation-verification.md); older
-missing-key records below remain historical evidence.
+experiment is required. Current result: **offline mechanics reproducible; provider quality inconclusive**.
+The 2026-10-20 [closeout](evidence/closeout-20261020/README.md) records the final
+checks and the exact review action. Ten historical HTTP 429 responses yielded
+no valid provider evaluation. The [earlier continuation](evidence/continuation-verification.md)
+is historical; its live-retry next action is superseded by this offline closeout.
 
 ## Hypothesis and integration
 
@@ -46,15 +47,20 @@ From the root of branch `experiment/openai-decisions`, use Python 3.10+
 with no pip/npm installation:
 
 ```powershell
-python experiments/openai-decisions/run.py --mode rules
-python experiments/openai-decisions/run.py --mode rules --memory PROJECT_MEMORY.md
+$out = Join-Path ([System.IO.Path]::GetTempPath()) ('pmp-decisions-' + [guid]::NewGuid().ToString('N'))
+python -B experiments/openai-decisions/run.py --mode rules --out $out
+python -B experiments/openai-decisions/run.py --mode rules --memory PROJECT_MEMORY.md --out $out
 python -m unittest discover -s tests
 python scripts/validate_memory.py PROJECT_MEMORY.md
 python examples/chatgpt-codex-handoff/verify_demo.py
 python scripts/validate_release_candidate.py (Get-Location).Path
 ```
 
-Each run prints its output directory. Results default to ignored `runs/`.
+Each run prints its output directory. Results default to ignored `runs/`; use the external `--out` above for this
+closeout. The unchanged release validator also visits ignored Markdown files:
+copying canonical memory into an in-repo run can expose unresolved relative
+links and fail the working-tree gate. The 295 historical run files were
+preserved externally, not deleted or silently repaired.
 The canonical source is read-only; each run owns a separate result directory.
 Existing files cannot be silently overwritten. There is no automatic update
 of root memory: a Writer reviews and adopts the advisory result deliberately.
@@ -62,7 +68,7 @@ of root memory: a Writer reviews and adopts the advisory result deliberately.
 For a real handoff and attached evidence:
 
 ```powershell
-python experiments/openai-decisions/run.py --mode rules --memory PROJECT_MEMORY.md --handoff PATH_TO_HANDOFF.md --evidence PATH_TO_EVIDENCE.txt
+python experiments/openai-decisions/run.py --mode rules --memory PROJECT_MEMORY.md --handoff PATH_TO_HANDOFF.md --evidence PATH_TO_EVIDENCE.txt --out $out
 python experiments/openai-decisions/run.py --recover PATH_TO_RUN_CASE_DIRECTORY
 ```
 
@@ -75,6 +81,8 @@ able to rewrite both inputs and records.
 
 ## Decisions access and secrets
 
+Historical API capability only: the current closeout authorizes no live call.
+The API contract/pricing were not refreshed or exercised during this closeout.
 Official sources reviewed on 2026-10-07:
 
 - [Decisions guide](https://developers.openai.com/api/docs/guides/decisions)
@@ -171,8 +179,10 @@ than rules would be premature.
 
 ## Costs and limits
 
-Local runs and mocked contract tests made no paid API calls. Observed
-incremental API cost: USD 0; the runner has no billing-invoice access.
+This offline closeout makes zero provider calls. Local rules and mocked tests
+do not incur API usage. The earlier ten real HTTP 429 attempts have unknown
+tokens and billed cost; zero valid evaluations does not establish zero billing.
+The runner has no billing-invoice access.
 The documented Decisions base rate is USD 0.10 / 1M **input** tokens, with
 regional/long-context premiums possible; output is uncharged for this
 endpoint. Estimates use configurable input price and actual returned usage,
@@ -192,11 +202,14 @@ No cloud resources are created. To clean a run, remove only its printed
 directory after retaining needed evidence. Do not delete the repository or
 the committed `evidence/` snapshot. No cleanup is performed automatically.
 
-One human action remains: confirm available API quota and authorize a bounded
-live retry. Securely supply an API key in the invoking process, then run the
-live command above, retain its output, and compare unchanged fixtures against
-the frozen rules baseline. Do not calibrate thresholds on these same cases
-or start a multi-agent/Jev/Gateway phase before reviewing the results.
+One next action: human review of the resulting local closeout commit before
+deciding whether to authorize a separate synchronization/publication step.
+The reviewed documentation/evidence scope has explicit local commit authority.
+Provider evaluation remains inconclusive; no live retry, purchase, new
+integration or publication is authorized by this closeout.
+
+The [final handoff](evidence/closeout-20261020/README.md) includes reproducible
+commands, evidence links, eight documented limitations and publication readiness.
 
 On this host sandbox, TEMP/TMP initially pointed outside the allowed
 workspace. Existing tempfile tests failed until a writable task directory was

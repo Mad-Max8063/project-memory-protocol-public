@@ -1,5 +1,12 @@
 # Local continuation verification
 
+> Historical checkpoint, 2026-10-07. Its next action is superseded by the
+> authorized [2026-10-20 offline closeout](closeout-20261020/README.md).
+> The previously ignored original HTTP 429 reports are now preserved
+> [here](blocked-live/20261007T231351-live-4f3f112d/report.json), byte-for-byte.
+> Historical paths below identify their original location; complete runtime
+> files were moved to the verified external laboratory backup, not deleted.
+
 Experimental; no Core change, publication, purchase, or live API invocation
 in this continuation. Host date: 2026-10-07 America/Buenos_Aires; generated
 run IDs use UTC 2026-10-08. Starting revision:

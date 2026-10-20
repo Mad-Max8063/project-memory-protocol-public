@@ -1,0 +1,19 @@
+{
+  "suite": {
+    "name": "initial-working-suite",
+    "command": "python -B -m unittest discover -s tests",
+    "exit_code": 1,
+    "elapsed_seconds": 1.772,
+    "stdout": "",
+    "stderr": "......................................................................C:\\Python314\\Lib\\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 401: 'private-body'>\n  _warnings.warn(self.warn_message, ResourceWarning)\nF....\n======================================================================\nFAIL: test_repository_release_candidate_is_valid (test_validate_release_candidate.ValidateReleaseCandidateTests.test_repository_release_candidate_is_valid)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo>\\tests\\test_validate_release_candidate.py\", line 38, in test_repository_release_candidate_is_valid\n    self.assertEqual(validate(ROOT), [])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['broken relative link in experiments/open[1327 chars].md'] != []\n\nFirst list contains 8 additional elements.\nFirst extra element 0:\n'broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/INPUT.md: experiments/openai-decisions/README.md'\n\nDiff is 1499 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 75 tests in 1.296s\n\nFAILED (failures=1)\n"
+  },
+  "release": {
+    "name": "initial-release",
+    "command": "python -B scripts/validate_release_candidate.py <repo>",
+    "exit_code": 1,
+    "elapsed_seconds": 0.497,
+    "stdout": "",
+    "stderr": "INVALID: broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/INPUT.md: experiments/openai-decisions/README.md\nINVALID: broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/INPUT.md: experiments/openai-decisions/RESULTS.md\nINVALID: broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/INPUT.md: experiments/openai-decisions/evidence/verification.md\nINVALID: broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/INPUT.md: .project-memory/sessions/2026-10-07-openai-decisions.md\nINVALID: broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/PROJECT_MEMORY.md: experiments/openai-decisions/README.md\nINVALID: broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/PROJECT_MEMORY.md: experiments/openai-decisions/RESULTS.md\nINVALID: broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/PROJECT_MEMORY.md: experiments/openai-decisions/evidence/verification.md\nINVALID: broken relative link in experiments/openai-decisions/runs/20261008T000705-rules-ecccc5d3/repository-replay/PROJECT_MEMORY.md: .project-memory/sessions/2026-10-07-openai-decisions.md\n"
+  },
+  "cause": "Eight relative links in ignored copied memory"
+}

@@ -1,0 +1,15 @@
+{
+  "source_run": "20261007T231351-live-4f3f112d",
+  "source_commit_recorded": "8db6ecb947e37b157c70b7965ff00da0dfd3fbee",
+  "reports": {
+    "report.json": "165be9fa0fe555a0ebfb662770d1a9c4d3b04139f1127b7595d5b86610db5a34",
+    "report.md": "5b16ae2b7dc68be168be5c6dc236e3d435ac3e616e48b34074f6d8daba80d0ee"
+  },
+  "copied_byte_for_byte": true,
+  "input_hashes_match_frozen_rules_cases": true,
+  "all_provider_errors": "http_429",
+  "provider_evaluated_cases": 0,
+  "new_API_calls": 0,
+  "cost_tokens_and_precise_429_cause": "unknown",
+  "complete_original_run": "Verified local backup outside the checkout; report-only import"
+}

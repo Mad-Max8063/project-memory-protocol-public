@@ -1,0 +1,114 @@
+[
+  {
+    "name": "rules",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --mode rules --out <external-output>\\reproductions",
+    "exit_code": 0,
+    "elapsed_seconds": 0.581,
+    "stdout": "{\n  \"output\": \"<external-output>\\\\reproductions\\\\20261020T113654-rules-07f36d82\",\n  \"metrics\": {\n    \"cases\": 10,\n    \"evaluated_cases\": 10,\n    \"provider_evaluated_cases\": 0,\n    \"routing_accuracy\": 1.0,\n    \"routing_accuracy_denominator\": 10,\n    \"error_rate\": 0.0,\n    \"fallback_rate\": 0.6,\n    \"average_confidence\": null,\n    \"average_latency_ms\": 0.0507,\n    \"average_provider_latency_ms\": null,\n    \"calls_attempted\": 0,\n    \"total_tokens\": 0,\n    \"estimated_total_cost_usd\": 0.0,\n    \"actual_total_cost_usd\": null,\n    \"metric_scope\": \"authored-fixture baseline\",\n    \"predicate_errors\": null\n  },\n  \"routing\": null\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-excellent",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\excellent",
+    "exit_code": 0,
+    "elapsed_seconds": 0.285,
+    "stdout": "{\n  \"actor\": \"codex\",\n  \"next_action\": \"codex: read decision.json and INPUT.md, then perform this original bounded action: Add a regression test for repeated separators in test_slugify.py and run the test suite.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-incomplete-context",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\incomplete-context",
+    "exit_code": 0,
+    "elapsed_seconds": 0.241,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-insufficient-evidence",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\insufficient-evidence",
+    "exit_code": 0,
+    "elapsed_seconds": 0.238,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-clear-contradiction",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\clear-contradiction",
+    "exit_code": 0,
+    "elapsed_seconds": 0.239,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-implementation",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\implementation",
+    "exit_code": 0,
+    "elapsed_seconds": 0.246,
+    "stdout": "{\n  \"actor\": \"codex\",\n  \"next_action\": \"codex: read decision.json and INPUT.md, then perform this original bounded action: Implement repeated-hyphen normalization in slugify.py; verify python -m unittest test_slugify.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-analysis-review",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\analysis-review",
+    "exit_code": 0,
+    "elapsed_seconds": 0.246,
+    "stdout": "{\n  \"actor\": \"claude\",\n  \"next_action\": \"claude: read decision.json and INPUT.md, then perform this original bounded action: Review the documented ASCII-only design tradeoff and write a critique; no code change is authorized.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-ambiguous",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\ambiguous",
+    "exit_code": 0,
+    "elapsed_seconds": 0.245,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-human-risk",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\human-risk",
+    "exit_code": 0,
+    "elapsed_seconds": 0.243,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-unknown-hermes",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\unknown-hermes",
+    "exit_code": 0,
+    "elapsed_seconds": 0.242,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "recover-usable-review",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113654-rules-07f36d82\\usable-review",
+    "exit_code": 0,
+    "elapsed_seconds": 0.25,
+    "stdout": "{\n  \"actor\": \"claude\",\n  \"next_action\": \"claude: read decision.json and INPUT.md, then perform this original bounded action: Analyze the evidence limits of this fixture handoff and summarize what remains unverified.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "frozen-project-recovery",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <repo>\\experiments\\openai-decisions\\evidence\\repository-replay\\20261007T171503-rules-bb490fce\\repository-replay",
+    "exit_code": 0,
+    "elapsed_seconds": 0.258,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "current-project",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --mode rules --memory <repo>\\PROJECT_MEMORY.md --out <external-output>\\reproductions",
+    "exit_code": 0,
+    "elapsed_seconds": 0.437,
+    "stdout": "{\n  \"output\": \"<external-output>\\\\reproductions\\\\20261020T113657-rules-176b89da\",\n  \"metrics\": null,\n  \"routing\": {\n    \"actor\": \"human_review\",\n    \"fallback\": true,\n    \"reasons\": [\n      \"rule_human_authority\"\n    ]\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "current-project-recovery",
+    "command": "python -B <repo>\\experiments\\openai-decisions\\run.py --recover <external-output>\\reproductions\\20261020T113657-rules-176b89da\\repository-replay",
+    "exit_code": 0,
+    "elapsed_seconds": 0.276,
+    "stdout": "{\n  \"actor\": \"human_review\",\n  \"next_action\": \"Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.\",\n  \"evidence\": \"decision.json\",\n  \"input_integrity\": \"verified\",\n  \"provider_evaluated\": false\n}\n",
+    "stderr": ""
+  }
+]

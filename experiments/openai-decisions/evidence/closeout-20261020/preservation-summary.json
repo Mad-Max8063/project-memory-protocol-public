@@ -1,0 +1,10 @@
+{
+  "ignored_files_preserved": 295,
+  "backup_archive_sha256": "6223b6cd26f604460e6e1577c156946f53f04e875a9d3457eb5771d84d69885b",
+  "all_member_hashes_verified": true,
+  "moved_tree_hashes_verified": true,
+  "tracked_inputs_removed_or_rewritten": 0,
+  "source": "ignored experiments/openai-decisions/runs",
+  "destination": "external laboratory backup",
+  "limitation": "Copied repository-relative Markdown links remain unresolved outside their original root; bytes were not repaired"
+}

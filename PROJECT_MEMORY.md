@@ -11,30 +11,48 @@
 - Human authority: `Matías Maximiliano Bernal / Max Devs Solutions`
 - Default branch: `main`
 - Working branch: `experiment/openai-decisions` (local, experimental)
-- Last updated: `2026-10-07`
+- Last updated: `2026-10-20`
 - Last actor: `Codex`
 
 ## Current state
 
-- [VERIFIED] Independent PMP Decision Router implemented under
-  `experiments/openai-decisions/` from local stable baseline
-  `2d9da5549d802c27b7a47293384d3f0d59b0ff13`. Core remains `0.2.2`;
-  normative files and existing experiments were not modified.
-- [VERIFIED] Local suite passes 75 tests (57 existing, 18 experiment tests).
-  Ten frozen authored fixtures yield 10/10 routes with simple rules and
-  60% fallback. This is not evidence of provider quality or generalization.
-- [VERIFIED] Real repository memory was consumed and its derived PMP
-  handoff recovered by a separate process from stored files and hashes.
-  No fresh model session or downstream actor execution was demonstrated.
-- [VERIFIED] Latest stored live benchmark attempted ten calls and recorded
-  ten HTTP 429 failures, with zero valid provider evaluations. Provider
-  accuracy, confidence, token usage and cost remain unavailable. The error
-  body was not retained; the precise quota/rate-limit cause is unverified.
-- [DOCUMENTED] Human authority submitted an API-credit application and
-  received an acknowledgement, not an approval. No further live calls or
-  purchases are authorized by the current local-verification continuation.
-- [DOCUMENTED] Earlier release/replay observations below are retained as
-  historical records; their remote/CI state was not reverified in this session.
+- [DOCUMENTED] The authorized 2026-10-20 closeout is local/offline only. Its
+  acceptance gates, observed results, limitations and A-G handoff are in
+  `experiments/openai-decisions/evidence/closeout-20261020/README.md`.
+  Verification source pin: 784e259a9d5f1c26b24cb0f29bff6c978171d334.
+  Max reviewed the 19-file scope and explicitly authorized its local commit.
+  The closeout consolidates documentation/evidence only; obtain its resulting
+  commit SHA and working-tree status from Git. Publication is not authorized.
+- [VERIFIED] The ten unchanged authored fixtures reproduce the frozen routes
+  and input/configuration hashes: 10/10 matches, 60% human fallback, zero
+  provider calls. Separate Python processes recover each case and repository
+  state. This is artifact recovery, not fresh-model or cross-agent execution.
+- [VERIFIED] The original working-tree suite reproduced 74/75 passing tests:
+  eight unresolved Markdown links in an ignored copied memory caused the
+  release test to fail. All 295 ignored run files were backed up, hash-checked
+  and moved outside the checkout. The clean committed snapshot had passed
+  75/75. Final working-tree gate results are recorded in the closeout evidence;
+  no Core, validator, adapter, policy, fixture or threshold was changed.
+- [VERIFIED] The historical live report matches its recorded SHA-256 and is
+  now retained byte-for-byte in versioned-scope evidence: ten HTTP 429 errors,
+  zero valid provider evaluations. Tokens, cost and precise cause remain
+  unknown. The older missing-key report is a different, zero-call checkpoint.
+- [DOCUMENTED] Close the reproducible local mechanics; the provider-quality
+  hypothesis remains inconclusive. No further API call, funding assumption,
+  new integration, downstream actor execution or publication is authorized.
+- [DOCUMENTED] Hermes is a separate track and was not modified. Its local
+  checkout is clean, but its observed remote ref differs from local HEAD;
+  the old synchronization note is not treated as current. Existing social
+  copy/image and two human-reported X references are present; article mapping
+  and public contents are unverified. No external content was changed.
+- [VERIFIED] Final working-tree checks pass: 75/75 existing tests, Core
+  memory validation, release/link/size/secret validation, packaged six-test
+  demo and whitespace check. Final current-memory recovery returns human
+  review without provider evaluation. The local closeout is READY for review;
+  provider quality remains INCONCLUSIVE. The gate receipts describe the
+  preparation checkpoint before the explicitly authorized local commit.
+- [DOCUMENTED] Earlier release/replay observations below are historical;
+  their CI/publication claims were not reverified during this closeout.
 
 - [VERIFIED] This public distribution contains only allowlisted protocol,
   validation, documentation, profile-template, and packaged-demo artifacts.
@@ -246,8 +264,8 @@
 
 ## Priorities
 
-0. Preserve the HTTP 429 evidence and verified local replay while waiting
-   for available API quota and a human decision on another bounded live run.
+0. Preserve the offline closeout and inconclusive provider-quality result;
+   require separate human approval before any external synchronization.
 
 1. Keep the public README, canonical memory, replay evidence, and actual
    external state aligned.
@@ -261,15 +279,13 @@
 
 ## Next action
 
-Human authority: confirm available API quota and authorize a bounded live
-retry before invoking `python experiments/openai-decisions/run.py --mode live`
-with a securely configured process credential. Preserve the report and compare
-unchanged fixtures against the rules baseline. Until then, use only local
-rules/tests/recovery. A funding acknowledgement is not quota or approval.
-Do not start another phase or publish.
+Human reviewer: inspect the resulting local Decisions closeout commit and
+decide whether to grant approval for a separate external synchronization or
+publication step. No remote action is authorized by this next action.
 
 ## Evidence
 
+- [Offline closeout and final handoff](experiments/openai-decisions/evidence/closeout-20261020/README.md)
 - [Experiment guide](experiments/openai-decisions/README.md)
 - [Observed results](experiments/openai-decisions/RESULTS.md)
 - [Technical verification](experiments/openai-decisions/evidence/verification.md)

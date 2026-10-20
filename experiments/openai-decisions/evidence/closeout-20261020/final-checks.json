@@ -1,0 +1,78 @@
+{
+  "status": "READY",
+  "ready_for": "Acceptance gates for the human-authorized local documentation/evidence commit",
+  "provider_quality": "INCONCLUSIVE",
+  "source_commit": "784e259a9d5f1c26b24cb0f29bff6c978171d334",
+  "branch": "experiment/openai-decisions",
+  "environment": {
+    "python": "3.14.3",
+    "system": "Windows",
+    "architecture": "AMD64"
+  },
+  "checks": [
+    {
+      "name": "final-existing-suite",
+      "command": "python -B -m unittest discover -s tests",
+      "exit_code": 0,
+      "elapsed_seconds": 1.798,
+      "stdout": "",
+      "stderr": "...........................................................................\n----------------------------------------------------------------------\nRan 75 tests in 1.218s\n\nOK\n"
+    },
+    {
+      "name": "final-memory-validation",
+      "command": "python -B scripts/validate_memory.py PROJECT_MEMORY.md",
+      "exit_code": 0,
+      "elapsed_seconds": 0.101,
+      "stdout": "VALID: PROJECT_MEMORY.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "final-packaged-demo",
+      "command": "python -B examples/chatgpt-codex-handoff/verify_demo.py",
+      "exit_code": 0,
+      "elapsed_seconds": 0.325,
+      "stdout": "DEMO VERIFIED\n- before memory: valid; actor ChatGPT; implementation pending\n- after memory: valid; actor Codex; implementation verified\n- evidence chain: complete\n- executable result: 6 tests passed\n- next action: live independent-session recording\n",
+      "stderr": ""
+    },
+    {
+      "name": "final-working-release",
+      "command": "python -B scripts/validate_release_candidate.py <repo>",
+      "exit_code": 0,
+      "elapsed_seconds": 0.289,
+      "stdout": "VALID release metadata: Core 0.2.2; profile 0.1.1; links, size, and secrets passed\n",
+      "stderr": ""
+    }
+  ],
+  "existing_suite": {
+    "tests": 75,
+    "passed": 75,
+    "failed": 0
+  },
+  "packaged_demo_checks": 6,
+  "ten_fixture_routes_and_process_recoveries": "PASS; reproduction.json",
+  "final_repository_recovery": "PASS; final-memory-recovery.json",
+  "git_diff_check": "PASS",
+  "candidate_clean_snapshot_release_check": "PASS",
+  "source_code_tests_fixtures_config_Core_unchanged": true,
+  "hermes_and_cloudflare_unchanged": true,
+  "new_provider_calls": 0,
+  "mocked_provider_tests": true,
+  "incremental_provider_usage_in_this_closeout": 0,
+  "historical_API_billing": "UNKNOWN",
+  "no_environment_credential_inherited": true,
+  "privacy_review": {
+    "Core_secret_assignment_scan": "PASS",
+    "new_content_private_path_key_bearer_private_key_scan": "PASS",
+    "new_files_allowlist": "PASS",
+    "personal_data": "No new private personal data found; inherited public authority and supplied public URLs retained",
+    "limit": "Bounded scans and content review, not a general security or OS-wide network audit"
+  },
+  "verification_tool_repair": "The external local helper initially used implicit Windows decoding. Restored affected documentation as UTF-8 and made helper reads explicit; product code unchanged; final gates rerun.",
+  "staged": false,
+  "new_commits": 0,
+  "remote_writes": 0,
+  "external_CI_run": false,
+  "checkpoint": "Final offline verification before the approved local commit",
+  "lifecycle_state_fields_describe": "The pre-commit checkpoint, not Git state after the commit",
+  "human_authorized_local_commit": true
+}

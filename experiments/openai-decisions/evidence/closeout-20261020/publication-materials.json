@@ -1,0 +1,28 @@
+{
+  "materials": {
+    "pmp-other-machine-social-copy.md": {
+      "bytes": 2172,
+      "sha256": "3c1b5a831116b4b6ca6e2563776811b77bfc5b3cc27de0983adfc821bf8b8f16"
+    },
+    "pmp-other-machine-social-card-wide.png": {
+      "bytes": 1569261,
+      "sha256": "c1ca814795280bf524dd287238e487c4755c8f4120043ab036ed29fa69c076e4"
+    },
+    "RETOMAR-2026-10-07.md": {
+      "bytes": 4067,
+      "sha256": "afab2e11e172ea5961b933b0451a0517287e76900d6fcac8dce5866bc0b936e0"
+    }
+  },
+  "wide_image_dimensions": [
+    1983,
+    793
+  ],
+  "publication_references_reported_by_human": [
+    "https://x.com/MatiasBernal6/status/2107629720774836279",
+    "https://x.com/MatiasBernal6/status/2108013000745521399"
+  ],
+  "public_content_visibility_engagement_and_article_mapping": "NOT_VERIFIED",
+  "missing_item": "Confirmed mapping of the article/post to the supplied URLs; no invented URL",
+  "scope": "Materials describe the separate Hermes/Claude/Codex archived replay, not Decisions provider quality",
+  "external_content_modified": false
+}

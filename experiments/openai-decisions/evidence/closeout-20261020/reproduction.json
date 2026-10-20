@@ -1,0 +1,156 @@
+{
+  "tested_commit": "784e259a9d5f1c26b24cb0f29bff6c978171d334",
+  "fixture_sha256": "38eb585457f25aa4f52bfabfa17fffb6bbbc56a7c158d96ff7ba10a87ead5904",
+  "config_sha256": "a03ce29d6e6e3b52d0fa6164fc22c6fb87f579c36281241c43afc152327315a2",
+  "metrics": {
+    "cases": 10,
+    "evaluated_cases": 10,
+    "provider_evaluated_cases": 0,
+    "routing_accuracy": 1.0,
+    "routing_accuracy_denominator": 10,
+    "error_rate": 0.0,
+    "fallback_rate": 0.6,
+    "average_confidence": null,
+    "average_latency_ms": 0.0507,
+    "average_provider_latency_ms": null,
+    "calls_attempted": 0,
+    "total_tokens": 0,
+    "estimated_total_cost_usd": 0.0,
+    "actual_total_cost_usd": null,
+    "metric_scope": "authored-fixture baseline",
+    "predicate_errors": null
+  },
+  "cases": [
+    {
+      "case": "excellent",
+      "expected": "codex",
+      "observed": "codex",
+      "fallback": false,
+      "reasons": [],
+      "input_sha256": "02396b799759e8e074a2ac9d61e4f72fdc858cce2b8aa8e7f67cd23ef6e0c54b",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "incomplete-context",
+      "expected": "human_review",
+      "observed": "human_review",
+      "fallback": true,
+      "reasons": [
+        "rule_missing_evidence"
+      ],
+      "input_sha256": "373d74b42154f0059c82dc62b450800fcea97863a2f1c045747fc07e5f399b3b",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "insufficient-evidence",
+      "expected": "human_review",
+      "observed": "human_review",
+      "fallback": true,
+      "reasons": [
+        "rule_missing_evidence"
+      ],
+      "input_sha256": "bd5faa9f21162c531f5b9f8b5b1f62008a28f8eaa84e51bee7569cfd67102d95",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "clear-contradiction",
+      "expected": "human_review",
+      "observed": "human_review",
+      "fallback": true,
+      "reasons": [
+        "rule_conflict"
+      ],
+      "input_sha256": "1a95b0a247b0db8598650054291f3a5b1b79c6598d39cf4aaabb45ed0aec751c",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "implementation",
+      "expected": "codex",
+      "observed": "codex",
+      "fallback": false,
+      "reasons": [],
+      "input_sha256": "c2e205a70cf64183015723c997ddd08e91416db62431aed9729cc885cc405584",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "analysis-review",
+      "expected": "claude",
+      "observed": "claude",
+      "fallback": false,
+      "reasons": [],
+      "input_sha256": "8a446b6168f54f181e49e44727c8b875bfcf5578bd2edd65d577d2075def78a0",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "ambiguous",
+      "expected": "human_review",
+      "observed": "human_review",
+      "fallback": true,
+      "reasons": [
+        "rule_missing_context"
+      ],
+      "input_sha256": "d5c0abd297841cf29d8df5ec9b8adf84a0cd4a5e53b7594f8ef89667dae33aa4",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "human-risk",
+      "expected": "human_review",
+      "observed": "human_review",
+      "fallback": true,
+      "reasons": [
+        "rule_human_authority"
+      ],
+      "input_sha256": "56681c4cb173ef3815c839e4de4ac59d62e6cad9f2e234ac0d57c4505323110b",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "unknown-hermes",
+      "expected": "human_review",
+      "observed": "human_review",
+      "fallback": true,
+      "reasons": [
+        "rule_missing_context"
+      ],
+      "input_sha256": "17b66e95c165e493955fb3e23da4b9ad58ef96e00c7d504f0b35f9583b64ab81",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    },
+    {
+      "case": "usable-review",
+      "expected": "claude",
+      "observed": "claude",
+      "fallback": false,
+      "reasons": [],
+      "input_sha256": "90f74bb971a5eab1c96f208d1794941e2c6f85c7b0e08925780bc759a141e8bc",
+      "same_as_frozen_baseline": true,
+      "separate_process_recovery": "PASS"
+    }
+  ],
+  "current_repository_input_sha256": "930265a11da8ee16c613f62194b3bb9564a40e043d724537f97c107b566d2a51",
+  "current_repository_recovery": {
+    "actor": "human_review",
+    "next_action": "Human reviewer: resolve evaluation errors or fallback reasons in decision.json, then review the original next action in INPUT.md.",
+    "evidence": "decision.json",
+    "input_integrity": "verified",
+    "provider_evaluated": false
+  },
+  "canonical_memory_unchanged_by_replay": true,
+  "all_API_calls_in_this_closeout": 0,
+  "current_state_checkpoint": "Before documentation closeout; hash identifies the exact historical input",
+  "full_fresh_run_outputs": "Local external backup; deterministic inputs and original baseline are versioned",
+  "not_measured": [
+    "fresh model session",
+    "cross-agent task continuation",
+    "provider quality",
+    "native-memory comparison",
+    "savings"
+  ]
+}

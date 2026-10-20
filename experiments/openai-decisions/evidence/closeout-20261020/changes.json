@@ -1,0 +1,91 @@
+{
+  "status": "REVIEWABLE",
+  "staged": false,
+  "committed": false,
+  "existing_files_modified": 4,
+  "new_files": 15,
+  "commit_candidates": [
+    {
+      "path": ".project-memory/sessions/2026-10-20-decisions-closeout.md",
+      "status": "new"
+    },
+    {
+      "path": "PROJECT_MEMORY.md",
+      "status": "modified"
+    },
+    {
+      "path": "experiments/openai-decisions/README.md",
+      "status": "modified"
+    },
+    {
+      "path": "experiments/openai-decisions/RESULTS.md",
+      "status": "modified"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/blocked-live/20261007T231351-live-4f3f112d/report.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/blocked-live/20261007T231351-live-4f3f112d/report.md",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/README.md",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/changes.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/final-checks.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/final-memory-recovery.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/historical-import.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/initial-checks.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/isolation.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/manifest.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/preservation-summary.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/publication-materials.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/reproduction-commands.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/closeout-20261020/reproduction.json",
+      "status": "new"
+    },
+    {
+      "path": "experiments/openai-decisions/evidence/continuation-verification.md",
+      "status": "modified"
+    }
+  ],
+  "unchanged_runtime_code_tests_fixtures_and_Core": true,
+  "outside_repo_backup": "Separate verified laboratory backup; not a Git commit candidate",
+  "public_material_files_unchanged": true,
+  "checkpoint": "Reviewed preparation immediately before the approved local commit",
+  "lifecycle_state_fields_describe": "The pre-commit checkpoint; read Git for current staged/committed state",
+  "human_authorized_local_commit": true
+}

@@ -1,0 +1,24 @@
+{
+  "pmp_core_modified": false,
+  "hermes_work_untouched": true,
+  "cloudflare_work_untouched": true,
+  "protected_checks": {
+    "project-memory-protocol-hermes-adapter": {
+      "branch": "experiment/hermes-pmp-adapter",
+      "head": "c974baf015b58e867e5fccb335a3c5df67d75089",
+      "status": "",
+      "file_count": 127,
+      "same_all_file_hashes_as_before": true
+    },
+    "project-memory-protocol-cloudflare-mcp": {
+      "branch": "experiment/cloudflare-mcp-poc",
+      "head": "2d9da5549d802c27b7a47293384d3f0d59b0ff13",
+      "status": " M PROJECT_MEMORY.md\n?? docs/integrations/\n?? evidence/\n?? examples/cloudflare-mcp-replay/\n?? integrations/",
+      "file_count": 71,
+      "same_all_file_hashes_as_before": true
+    }
+  },
+  "hermes_remote_ref_observed_during_recovery": "7cf5533276740a34e6f5f36d75258f17aaa705cc",
+  "hermes_remote_local_difference_repaired": false,
+  "remote_writes": 0
+}

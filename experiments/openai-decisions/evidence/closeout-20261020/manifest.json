@@ -1,0 +1,30 @@
+{
+  "source_commit": "784e259a9d5f1c26b24cb0f29bff6c978171d334",
+  "status": "FINAL_CONTENT_HASHES",
+  "self_included": false,
+  "hash_policy": {
+    "evidence": "Raw bytes; existing evidence/** -text preserves historical captures",
+    "other_markdown": "UTF-8 bytes with CRLF and CR normalized to LF before SHA-256"
+  },
+  "LF_CRLF_equivalence_checked_for_non_evidence_Markdown": true,
+  "files": {
+    ".project-memory/sessions/2026-10-20-decisions-closeout.md": "c63e5ccdff1ce94cfd2b81a37a7e94b3c9a8c6e13101c3e14097b8940e1ad367",
+    "PROJECT_MEMORY.md": "58a99edba4aeb13de5ead16350d209126b29eb1be7ac2c7cc0a9228cf675d621",
+    "experiments/openai-decisions/README.md": "2a4b6815b0fcfa79ff63bd2d5edac65dc84a3b487522d0b8ef7ff66cadc80965",
+    "experiments/openai-decisions/RESULTS.md": "c1157ba4def1ec0142f7a34da453b32adc6aa37fb341589ab36c061f6e213ca3",
+    "experiments/openai-decisions/evidence/blocked-live/20261007T231351-live-4f3f112d/report.json": "165be9fa0fe555a0ebfb662770d1a9c4d3b04139f1127b7595d5b86610db5a34",
+    "experiments/openai-decisions/evidence/blocked-live/20261007T231351-live-4f3f112d/report.md": "5b16ae2b7dc68be168be5c6dc236e3d435ac3e616e48b34074f6d8daba80d0ee",
+    "experiments/openai-decisions/evidence/closeout-20261020/README.md": "371e9e7a35fbeca999b37eca7d8700253c58039d224035e3288c904d856dd5f2",
+    "experiments/openai-decisions/evidence/closeout-20261020/changes.json": "b00b22b56249a4003ed661423d2fccf75d5b97efe25d2c150912f28e9ca4b003",
+    "experiments/openai-decisions/evidence/closeout-20261020/final-checks.json": "f571c94ecf5d8167075c99276d09f62d647c7c6f1c17f47c27b2f3352fccfb54",
+    "experiments/openai-decisions/evidence/closeout-20261020/final-memory-recovery.json": "2d0e81293b7802ac47963b05df66b298af83b551c4ffeaa8de276f33f665233e",
+    "experiments/openai-decisions/evidence/closeout-20261020/historical-import.json": "d4370de99d10466f39438ecc4fe0d6b0c1f65772a6be059571a3b34024e6cec7",
+    "experiments/openai-decisions/evidence/closeout-20261020/initial-checks.json": "8600d7e36acc206192d443b2b751eccc01564967b1ea1c92ec381098bbacfea5",
+    "experiments/openai-decisions/evidence/closeout-20261020/isolation.json": "36ca4ec53525ed3672cb763dd8f8d23c0784dbc14da5c3b6d4f04c913598303e",
+    "experiments/openai-decisions/evidence/closeout-20261020/preservation-summary.json": "20af5d3dd086eeae656864c1a57f7f5ce5d82b1eddf9775e6a76663b028f2581",
+    "experiments/openai-decisions/evidence/closeout-20261020/publication-materials.json": "ca1434a328a8c5c226cb8875173a22c961eff952d312f49312ac07db3ac13d73",
+    "experiments/openai-decisions/evidence/closeout-20261020/reproduction-commands.json": "ad769fb9fa662bb55657c5167617ed88552850551c7bf60d93dc4d8d1f8c0de1",
+    "experiments/openai-decisions/evidence/closeout-20261020/reproduction.json": "f189497629679ed433a64f51a3e274032bc35819fa221ecf45e51d05f6ea964c",
+    "experiments/openai-decisions/evidence/continuation-verification.md": "fb02c5009f401a027f957bc35417981730101387ce66b5d6175bad736096baaf"
+  }
+}

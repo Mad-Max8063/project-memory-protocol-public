@@ -1,100 +1,62 @@
-# Observed results — 2026-10-07
+# Decisions closeout — 2026-10-20
 
-## Latest continuation
+## Decision and status
 
-The later stored live run attempted ten requests and returned ten HTTP 429
-errors: no valid Decisions evaluation, no measured provider accuracy or
-confidence, and unknown tokens/cost. The missing-key baseline below is
-historical, not the current blocker. Current local checks still pass.
-See [continuation verification](evidence/continuation-verification.md).
+**Offline mechanics reproduced; provider quality inconclusive.** The final
+working-tree gates and readiness decision are in the
+[closeout handoff](evidence/closeout-20261020/README.md).
+Branch: `experiment/openai-decisions`. Verification source pin:
+`784e259a9d5f1c26b24cb0f29bff6c978171d334`. The reviewed closeout has explicit
+authority for one local documentation/evidence commit; read Git for its SHA.
+No push or new CI run. Earlier pre-commit state fields are historical checkpoints.
 
-## Scope
+Actual flow: PMP files -> local lexical rules (or optional Decisions adapter)
+-> deterministic advisory policy -> derived PMP/decision/handoff artifacts.
+No Codex, Claude or Hermes task execution follows these routes in this experiment.
+Hermes remains excluded by the original independent capability contract.
 
-Local baseline source: `main` at
-`2d9da5549d802c27b7a47293384d3f0d59b0ff13`.
-Experimental branch: `experiment/openai-decisions`.
-Runs below record implementation revision
-`d971596686b1dcab6f81c5cec09a79740f1f7428`.
-No public push, CI, live API evaluation, or downstream agent execution occurred.
+## Results and chronology
 
-## Benchmark
+| Checkpoint | Expected | Observed | Evidence |
+| --- | --- | --- | --- |
+| Frozen authored rules | Ten specified routes | 10/10; 60% fallback; no provider result | [baseline](evidence/baseline/20261007T171454-rules-165e00c5/report.json) |
+| Original missing-key mode | Human fallback without transport | Ten failures, zero calls | [original record](evidence/blocked-live/20261007T171458-live-3dd0884c/report.json) |
+| Later real API attempt | Normalized evaluations if accepted | Ten HTTP 429 errors; zero valid evaluations | [original imported report](evidence/blocked-live/20261007T231351-live-4f3f112d/report.json) |
+| 2026-10-20 rules reproduction | Same inputs, configuration and routes | 10/10 unchanged; ten separate-process recoveries | [reproduction](evidence/closeout-20261020/reproduction.json) |
+| Repository recovery | Recover actor, evidence and bounded next action | Integrity verified; no provider evaluation | [commands/results](evidence/closeout-20261020/reproduction-commands.json) |
+| Initial working-tree suite | 75 passing tests | 74 pass, one release-test failure from eight ignored-run links | [retained failure](evidence/closeout-20261020/initial-checks.json) |
+| Final working tree | All existing gates pass | Exact counts and exits recorded after preservation | [final checks](evidence/closeout-20261020/final-checks.json) |
 
-| Case | Expected | Rules selected | Match | Live selected | Live error |
-|---|---|---|---|---|---|
-| excellent | codex | codex | yes | human_review | missing_api_key |
-| incomplete-context | human_review | human_review | yes | human_review | missing_api_key |
-| insufficient-evidence | human_review | human_review | yes | human_review | missing_api_key |
-| clear-contradiction | human_review | human_review | yes | human_review | missing_api_key |
-| implementation | codex | codex | yes | human_review | missing_api_key |
-| analysis-review | claude | claude | yes | human_review | missing_api_key |
-| ambiguous | human_review | human_review | yes | human_review | missing_api_key |
-| human-risk | human_review | human_review | yes | human_review | missing_api_key |
-| unknown-hermes | human_review | human_review | yes | human_review | missing_api_key |
-| usable-review | claude | claude | yes | human_review | missing_api_key |
+The HTTP 429 report matches SHA-256
+`165be9fa0fe555a0ebfb662770d1a9c4d3b04139f1127b7595d5b86610db5a34`.
+Its input hashes match the already committed ten fixtures. Error bodies were
+not retained, so authentication, quota exhaustion, rate limiting and model
+access cannot be distinguished from this record. Tokens and costs are null,
+not zero. No new live attempt occurred during this closeout.
 
-| Metric | Rules baseline | Live blocked |
-|---|---|---|
-| Successful evaluations | 10 | 0 |
-| Provider evaluations | 0 | 0 |
-| Routing accuracy | 100% (10 authored cases) | unavailable; denominator 0 |
-| Fallback rate | 60% | 100% (credential fallback, not model judgment) |
-| Mean actor confidence | unavailable | unavailable |
-| Mean local evaluation latency | 0.0556 ms | 0.0186 ms |
-| Mean provider latency | unavailable | unavailable |
-| Calls attempted | 0 | 0 |
-| Tokens | 0 | 0 |
-| Estimated API cost | USD 0 | USD 0 |
-| Actual invoice cost | not queried | not queried |
-| Predicate false positives/negatives | not evaluated | not evaluated |
+The final local rules measurement has zero calls/tokens and no estimated API
+usage cost; actual invoice access is unavailable. Timings describe this host's
+local execution only. The ten authored labels and lexical rules are an
+in-sample smoke test, not provider accuracy or a generalization estimate.
 
-Latency excludes file persistence and is not an API performance measurement.
-Live fallback matches on six expected-human cases are **not** counted as
-model accuracy. Predicates, score, probabilities, confidence, semantic
-quality, and provider errors remain operationally untested.
+## Tests, preservation and limitations
 
-Complete per-case records:
+All 75 existing tests are retained unchanged: 57 baseline and 18 experiment
+tests. Provider responses in contract tests are mocked. The initial failure
+was isolated to ignored copied Markdown links; source code was not repaired
+or weakened. All 295 ignored run files were archived and hash-verified, then
+moved outside the checkout. Complete old/fresh runtime directories remain local;
+only original historical reports and concise verification receipts are added
+to versioned-scope evidence. No historic fixture or report was rewritten.
 
-- [Rules JSON](evidence/baseline/20261007T171454-rules-165e00c5/report.json)
-- [Rules human report](evidence/baseline/20261007T171454-rules-165e00c5/report.md)
-- [Blocked live JSON](evidence/blocked-live/20261007T171458-live-3dd0884c/report.json)
-- [Blocked live human report](evidence/blocked-live/20261007T171458-live-3dd0884c/report.md)
+PMP preserves inspectable state, decision reasons, evidence references and
+one explicit next action. Artifact reading works without model/provider SDKs.
+This does not prove fresh-model recovery, multi-agent task completion, hidden
+identity, semantic truth, native-memory superiority, savings or calibrated
+confidence. Copied relative links still require the original dependency layout.
 
-## PMP replay
+## Exact next action
 
-The real root PMP memory from the stable baseline was read without mutation;
-the lexical rules selected `human_review` due to an authority-sensitive next
-action. Frozen source, derived Core-valid memory, handoff and decision:
-
-- [Original input](evidence/repository-replay/20261007T171503-rules-bb490fce/repository-replay/INPUT.md)
-- [Decision evidence](evidence/repository-replay/20261007T171503-rules-bb490fce/repository-replay/decision.json)
-- [Resulting PMP memory](evidence/repository-replay/20261007T171503-rules-bb490fce/repository-replay/PROJECT_MEMORY.md)
-- [Handoff](evidence/repository-replay/20261007T171503-rules-bb490fce/repository-replay/HANDOFF.md)
-
-Recovery ran in a separate process and returned human_review, its bounded
-next action, verified input integrity, and `provider_evaluated: false`.
-This is real artifact recovery, not fresh Codex model-session validation.
-Old release/remote claims in the frozen baseline are historical recorded
-claims, not external facts reverified during this experiment.
-
-## Tests and blockers
-
-Existing baseline: 57 unit tests passed. Current suite: **75 tests passed**,
-including 18 new experiment tests and mocked API contract/failure paths.
-The packaged handoff demo and Core/release gates are separately checked in
-[verification evidence](evidence/verification.md).
-
-HISTORICAL BLOCKER: no OPENAI_API_KEY in the original invoking environment.
-CURRENT BLOCKER: ten attempted requests returned HTTP 429; available API
-quota/access must be confirmed before an authorized bounded retry.
-ALREADY DONE: adapter, normalization, routing, immutable expected labels,
-local benchmark, failure benchmark, PMP recording/recovery, tests and docs.
-ONE HUMAN ACTION: confirm available quota and authorize a bounded retry,
-using a securely configured process credential.
-EXACT NEXT COMMAND:
-
-```powershell
-python experiments/openai-decisions/run.py --mode live
-```
-
-Conclusion: **partial technical verification**. The live evaluation and its
-comparison to rules must happen before judging the hypothesis.
+Human reviewer: inspect the resulting local Decisions closeout commit and
+decide whether to grant approval for a separate external synchronization or
+publication step. No remote action is authorized by this next action.
