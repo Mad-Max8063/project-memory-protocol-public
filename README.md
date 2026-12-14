@@ -1,189 +1,164 @@
-# Project Memory Protocol
+# Project Memory Protocol (PMP)
 
-Persistent, model-agnostic project memory for humans and AI agents.
+**Portable project memory for humans and AI coding agents.**
 
-Project Memory Protocol (PMP) is a small, Git-native convention for preserving the current operational state of a project across tools, models, sessions, and people. It does not synchronize private model memory. It gives every participant the same versioned source to read and update.
+Keep project decisions, verification results, constraints, and next actions in Git
+so another developer or AI agent can continue the work.
 
-> Human decisions -> Git -> canonical project memory <- any compatible agent
+PMP is an open-source, model-agnostic convention for maintaining explicit
+operational state across development tools and sessions. A single versioned
+Markdown file, `PROJECT_MEMORY.md`, gives participants a shared place to
+inspect and update project state.
 
-Status: **stable protocol line: Core `0.2.2`; Evidence-backed Handoff profile `0.1.1`**
+Current **stable protocol line: Core `0.2.2`; Evidence-backed Handoff profile `0.1.1`** (optional profile) · [MIT license](LICENSE)
 
-Repository tag, GitHub Release, publication, deployment, and visibility state
-is tracked in [canonical memory](PROJECT_MEMORY.md), not encoded as a timeless
-protocol status.
+[Quick start](#quick-start) · [Specification](SPEC.md) · [Public evidence](#public-examples-and-interoperability-evidence) · [Versions](#versions-and-evidence-provenance) · [Limits](#design-boundaries) · [Roadmap](ROADMAP.md)
 
-[Stable specification](SPEC.md) · [Quick start](#five-minute-setup) · [Upgrade guide](docs/UPGRADING_0.2.1_TO_0.2.2.md) · [Evidence profile](profiles/evidence-backed-handoff/PROFILE.md) · [Verified handoff example](examples/chatgpt-codex-handoff/README.md) · [Release notes](docs/RELEASE_NOTES_0.2.2.md) · [Distribution provenance](docs/PROVENANCE.md)
+## Public examples and interoperability evidence
 
-## The problem in one minute
+- [Packaged example](examples/chatgpt-codex-handoff/README.md) — inspect before and after fixtures and six deterministic tests for `slugify`.
+- [ChatGPT → Codex → ChatGPT replay](https://github.com/Mad-Max8063/pmp-public-replay-01) — trace a decision through implementation and review in four commits.
+- [Historical GitHub Actions run](https://github.com/Mad-Max8063/pmp-public-replay-01/actions/runs/32791128976) — seven acceptance tests passed at the replay's final revision.
+- [PMP Handoff Bridge](https://github.com/Mad-Max8063/pmp-handoff-bridge) — compare selected files with a portable package in Hermes Agent.
+- [Hermes Agent PR #153689](https://github.com/NousResearch/hermes-agent/pull/153689) — upstream inclusion of the community catalog entry.
 
-AI agents can read repository instructions, but a new session still needs to recover what is currently true: active decisions, verified work, constraints, blockers, and the exact next action. Chat transcripts and vendor-specific memory do not provide a portable project handoff.
+## Why project memory matters
 
-PMP stores that operational state in one small, versioned Markdown file:
+An instruction file such as `AGENTS.md` can explain how to run tests.
+A new contributor also needs to know which revision was tested, what remains
+blocked and who can authorize the next step. PMP keeps those answers together
+and links to the underlying commits, issues, runbooks and session records.
 
-```text
-Human decision
-    -> PROJECT_MEMORY.md
-    -> fresh agent reads current state
-    -> agent performs and verifies work
-    -> PROJECT_MEMORY.md advances
-    -> next human or agent continues from Git
-```
+## How it works
 
-The result is model-agnostic continuity with a reviewable audit trail. PMP does not copy hidden model memory or claim that Git metadata proves which model performed the work.
+- **START** — Read repository instructions, canonical memory and relevant evidence.
+  Check the branch, revision, working tree and external state when they matter.
+- **DURING** — Respect the authorized scope and explicit exclusions. Distinguish
+  `[VERIFIED]` observations from `[DOCUMENTED]` claims and `[ASSUMED]` hypotheses.
+  Collect evidence for decisions without logging every implementation detail.
+- **END** — When operational state changes, an authorized Writer verifies the
+  change, updates memory and evidence, and records the next action or states
+  that none is selected. Keep mutually dependent memory and handoff evidence
+  in one commit. Use a session record when historical detail helps.
 
-## Why PMP?
+Resolve conflicts in descending order of authority. Start with the latest
+explicit instruction from the authorized human, then current verified technical
+evidence, canonical memory, current specialized documentation, historical
+session records and handoffs, and finally private model memory or conversational
+recollection. Verify same-level conflicts or escalate them to the human authority.
 
-Instruction files such as `AGENTS.md` are good at explaining how to work in a repository. They are not, by themselves, a reliable record of what is currently true, what was decided, what is blocked, and what should happen next.
+## Quick start
 
-PMP adds that missing operational layer:
+1. Copy the [memory template](templates/PROJECT_MEMORY.md) to `PROJECT_MEMORY.md` in your repository root.
+2. Identify the decision owner. Record current decisions, constraints, evidence and one next action.
+3. Merge a snippet from [adapters](adapters/) into your agent instructions. If you choose another canonical path, point every adapter and relevant instruction to that same file.
+4. Review for sensitive data, commit the memory and adapter, and use the session steps above.
 
-- one concise canonical memory file;
-- explicit evidence levels;
-- deterministic source precedence;
-- START, DURING, and END session behavior;
-- optional session records for historical traceability;
-- thin adapters for different agent instruction surfaces.
+## Protocol conformance
 
-## Five-minute setup
+The [stable specification](SPEC.md) defines three roles.
 
-1. Copy `templates/PROJECT_MEMORY.md` to `PROJECT_MEMORY.md` in your repository root.
-2. Fill in only facts that are current and useful for the next session.
-3. Copy or merge the relevant snippet from `adapters/` into your agent instruction file.
-4. Commit the memory and adapter with the project.
-5. At the end of meaningful work, update current state and next action before handing off.
+- A **Reader** follows START and source precedence and respects constraints.
+- A **Writer** also maintains canonical memory when operational state changes.
+- An **Adapter** makes the protocol discoverable in a tool's instruction surface without duplicating project state.
 
-The canonical path may be changed, but every adapter MUST point to the same file.
+## Evidence-backed Handoff
 
-## Repository contents
+The [optional profile](profiles/evidence-backed-handoff/PROFILE.md) adds authority
+records, persisted external verification, artifact metadata, separation of claims
+and asynchronous evidence closure. Core works independently of this profile.
 
-```text
-project-memory-protocol/
-|-- PROJECT_MEMORY.md
-|-- SPEC.md
-|-- templates/
-|   |-- PROJECT_MEMORY.md
-|   `-- SESSION.md
-|-- adapters/
-|   |-- AGENTS.md
-|   |-- CLAUDE.md
-|   |-- GEMINI.md
-|   `-- CHATGPT.md
-|-- examples/
-|   `-- chatgpt-codex-handoff/
-|-- scripts/
-|   |-- validate_memory.py
-|   |-- validate_profile_record.py
-|   `-- validate_release_candidate.py
-|-- profiles/
-|   `-- evidence-backed-handoff/
-|-- docs/
-|   |-- UPGRADING_0.2.1_TO_0.2.2.md
-|   |-- RELEASE_NOTES_0.2.2.md
-|   |-- DEMO_SCRIPT.md
-|   `-- PROVENANCE.md
-|-- CONTRIBUTING.md
-|-- SECURITY.md
-`-- CHANGELOG.md
-```
+## Validation and reproducibility
 
-## Core rule
-
-The memory is a synthesis of current operational truth, not a transcript and not a second issue tracker. Keep detail in commits, issues, ADRs, runbooks, and session records; link to that evidence from the canonical memory.
-
-## Conformance
-
-- **PMP Reader:** loads the canonical memory before significant work and respects its constraints.
-- **PMP Writer:** also updates it when operational state changes, without turning assumptions into facts.
-- **PMP Adapter:** makes Reader/Writer behavior discoverable in a tool-specific instruction surface without copying project state.
-
-See [SPEC.md](SPEC.md) for normative requirements.
-
-## Validate a memory file
-
-Requires Python 3 and no third-party packages.
+Use Python 3 without third-party packages. The first command checks memory
+structure. The remaining commands check the packaged handoff.
 
 ```bash
 python scripts/validate_memory.py PROJECT_MEMORY.md
-```
-
-Run the included handoff verification:
-
-```bash
 python scripts/validate_memory.py examples/chatgpt-codex-handoff/fixtures/before/PROJECT_MEMORY.md
 python scripts/validate_memory.py examples/chatgpt-codex-handoff/fixtures/after/PROJECT_MEMORY.md
 python examples/chatgpt-codex-handoff/verify_demo.py
 ```
 
-For a blind live demonstration, create a separate disposable repository from `examples/chatgpt-codex-handoff/seed/`. Do not run the interoperability claim directly against this repository because its completed fixtures are intentionally inspectable.
+The [CI workflow](.github/workflows/verify.yml) also checks compilation, profile
+templates, release consistency and the intentionally incomplete seed. For a
+blind live trial, follow the [runbook](examples/chatgpt-codex-handoff/LIVE_DEMO_RUNBOOK.md)
+in a disposable repository built from the seed alone. This distribution
+contains the completed answers.
 
-## Verifiable evidence
+## Public ChatGPT–Codex replay
 
-The included artifact provides three evidence layers:
+Follow the [human baseline](https://github.com/Mad-Max8063/pmp-public-replay-01/commit/69573d2350327400d4c894ffd253beb10644174a),
+[ChatGPT decision](https://github.com/Mad-Max8063/pmp-public-replay-01/commit/4d35d087eb8dd32e33b81754ff497e5adc8957ff),
+[Codex implementation](https://github.com/Mad-Max8063/pmp-public-replay-01/commit/7cf171277fd33f7e7d24207b356cbb3210132f5c)
+and [ChatGPT verification](https://github.com/Mad-Max8063/pmp-public-replay-01/commit/a4e6469a4257f32809b9405946b07fd2ef3e8416).
+The final run recorded `REPLAY STAGE VERIFIED: chatgpt-verification`.
+The history shows how repository state carried a decision between stages.
+Repeating the live sessions requires separate evidence of isolation.
 
-1. deterministic fixtures and executable tests that anyone can run locally;
-2. a completed ChatGPT-to-Codex-to-ChatGPT evidence chain;
-3. GitHub Actions release gates for compilation, memory validation, the packaged demo, and the intentionally incomplete seed.
+## Experimental Hermes Agent implementation
 
-The strongest public claim is therefore narrow and reproducible: PMP can preserve explicit operational state across independent agent sessions through repository context. External agent identity and session freshness require separate recording or platform evidence; the protocol does not infer them from Git authorship.
+The bridge checks package integrity and workspace agreement separately.
+A receiver can record discrepancies even when a package is intact. Hermes
+catalog inclusion covers the submitted entry. It conveys no security
+certification or measure of adoption. Core requires no Hermes installation.
 
-See the [live demo runbook](examples/chatgpt-codex-handoff/LIVE_DEMO_RUNBOOK.md) for the public verification procedure and [release notes](docs/RELEASE_NOTES_0.2.2.md) for the Core `0.2.2` scope. Actual tag and release state remains in canonical memory.
+## Versions and evidence provenance
 
-## Public verified replay
+| Component | Version or basis | Scope |
+| --- | --- | --- |
+| Core | `0.2.2` | Stable Reader, Writer and Adapter contract |
+| Evidence-backed Handoff | `0.1.1` | Stable optional profile |
+| `slugify` | PMP `0.1.1` | Historical compatibility fixture |
+| `normalize_status` | Core `0.2.1` | Separate public replay |
+| Handoff Bridge | Plugin `0.1.0` | Experimental transport with a PMP `0.2.2` snapshot |
+| Capability-Aware Handoff | Unversioned | Exploratory proposal |
 
-The separate
-[`pmp-public-replay-01`](https://github.com/Mad-Max8063/pmp-public-replay-01)
-repository provides an anonymously accessible blind replay with a four-commit
-Human -> ChatGPT -> Codex -> ChatGPT chain:
-
-1. [human baseline](https://github.com/Mad-Max8063/pmp-public-replay-01/commit/69573d2350327400d4c894ffd253beb10644174a);
-2. [ChatGPT decision](https://github.com/Mad-Max8063/pmp-public-replay-01/commit/4d35d087eb8dd32e33b81754ff497e5adc8957ff);
-3. [Codex implementation](https://github.com/Mad-Max8063/pmp-public-replay-01/commit/7cf171277fd33f7e7d24207b356cbb3210132f5c);
-4. [fresh ChatGPT verification](https://github.com/Mad-Max8063/pmp-public-replay-01/commit/a4e6469a4257f32809b9405946b07fd2ef3e8416).
-
-The [final GitHub Actions run](https://github.com/Mad-Max8063/pmp-public-replay-01/actions/runs/32791128976)
-reports seven passing acceptance tests and
-`REPLAY STAGE VERIFIED: chatgpt-verification`. The replay demonstrates
-repository-mediated operational continuity. In accordance with PMP's evidence
-boundaries, Git history alone does not prove hidden model identity, reasoning,
-or session freshness.
-
-## Stable protocol line
-
-The stable protocol line integrates the accepted real-pilot findings into two
-layers:
-
-- [PMP Core 0.2.2](SPEC.md) is a self-contained specification for
-  ordinary Reader and Writer workflows.
-- [Evidence-backed Handoff profile](profiles/evidence-backed-handoff/PROFILE.md)
-  adds authority records, persisted external verification, artifact metadata,
-  claim separation, and asynchronous evidence closure for higher-assurance
-  handoffs.
-
-Core `0.2.2` preserves the normative Reader, Writer, and Adapter behavior of
-`0.2.1` while hardening the executable Markdown-section validation. Profile
-`0.1.1` remains unchanged. The
-[canonical memory](PROJECT_MEMORY.md) records current repository state. See the
-[upgrade guide](docs/UPGRADING_0.2.1_TO_0.2.2.md) for compatibility and
-[distribution provenance](docs/PROVENANCE.md) for the clean-history boundary.
-
-## Exploratory proposals
-
-- [Capability-Aware Handoff](docs/proposals/CAPABILITY_AWARE_HANDOFF.md)
-  explores how a participant can record an execution-environment mismatch,
-  preserve artifact and authority boundaries, and hand work to a compatible
-  environment. It is non-normative, unversioned, and does not change Core
-  `0.2.2` or the stable Evidence-backed Handoff profile.
+Core `0.2.2` hardens Markdown section validation while preserving `0.2.1`
+role behavior. See the [upgrade guide](docs/UPGRADING_0.2.1_TO_0.2.2.md), [release notes](docs/RELEASE_NOTES_0.2.2.md) and
+[release v0.2.2](https://github.com/Mad-Max8063/project-memory-protocol-public/releases/tag/v0.2.2).
+[Canonical memory](PROJECT_MEMORY.md) tracks repository lifecycle state,
+including tags, releases, publication, deployment and visibility.
 
 ## Design boundaries
 
-PMP intentionally does not define a hosted service, database, vector store, agent framework, or hidden-memory synchronization mechanism. Git remains the transport and audit trail.
+Git provides transport and history. PMP defines no hosted service, database,
+vector store, agent framework or hidden-memory synchronization. Structural
+checks cannot establish truth or authority. Git authorship alone cannot
+prove participant identity, private reasoning or session freshness.
 
-## Distribution boundary
+## Repository contents
 
-This repository is a clean, self-contained distribution of the protocol. It
-does not include private product history, internal release planning, or
-operational evidence from unrelated repositories. See
-[docs/PROVENANCE.md](docs/PROVENANCE.md).
+- [Templates](templates/) and [adapters](adapters/) for AGENTS.md, Claude, Gemini and ChatGPT
+- [Examples](examples/), [validators](scripts/), [tests](tests/) and [profiles](profiles/)
+- [Documentation](docs/), [demo script](docs/DEMO_SCRIPT.md) and [changelog](CHANGELOG.md)
+
+## Exploratory work
+
+[Capability-Aware Handoff](docs/proposals/CAPABILITY_AWARE_HANDOFF.md)
+explores transferring bounded work between environments with different
+capabilities while preserving artifact and authority boundaries. It is
+non-normative and leaves Core and the stable profile unchanged.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Reproduction reports are most useful
+when they include the exact revision, environment, procedure and observed result.
+
+## Security
+
+Keep credentials, secrets, private conversations and unnecessary personal
+data out of memory, session records and examples. Use synthetic inputs.
+Follow [SECURITY.md](SECURITY.md) for private reporting.
+
+## Project ownership
+
+Created and maintained by Matías Maximiliano Bernal ([@Mad-Max8063](https://github.com/Mad-Max8063)).
+
+## Distribution and provenance
+
+This self-contained [clean-history distribution](docs/PROVENANCE.md) excludes
+private product history, internal release planning and unrelated operational evidence.
 
 ## License
 
